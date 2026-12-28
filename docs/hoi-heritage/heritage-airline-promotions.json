@@ -1,0 +1,120 @@
+{
+  "project": "Heritage iMap / Floating AI Hỏi Heritage",
+  "locale": "vi-VN",
+  "last_checked": "2026-12-13",
+  "disclaimer": "Thông tin tham khảo; ưu đãi có thể thay đổi. Hãy kiểm tra điều kiện và giá cuối cùng trên website/ứng dụng Vietnam Airlines trước khi thanh toán.",
+  "ads": {
+    "enabled_in_demo": true,
+    "sponsor_approved": false,
+    "label": "QUẢNG CÁO · ĐỐI TÁC TÀI CHÍNH",
+    "text_template": "Thanh toán bằng thẻ [Tên ngân hàng/thẻ] để tích điểm dặm bay.",
+    "conditions": "Chỉ áp dụng với thẻ và giao dịch đủ điều kiện. Chưa có ngân hàng hoặc thẻ tài trợ được xác nhận.",
+    "link": null
+  },
+  "entries": [
+    {
+      "id": "thu-nam-ruc-ro",
+      "title": "Thứ Năm Rực Rỡ",
+      "question": "Thứ Năm Rực Rỡ của Vietnam Airlines được giảm bao nhiêu?",
+      "aliases": [
+        "thứ năm rực rỡ",
+        "thứ 5 rực rỡ",
+        "ưu đãi thứ năm",
+        "khuyến mãi thứ 5"
+      ],
+      "answer": "Thứ Năm hằng tuần, Vietnam Airlines có chương trình Thứ Năm Rực Rỡ: giảm tới 15% giá vé nội địa và tới 25% cho hành trình quốc tế xuất phát từ Việt Nam. Thời gian mua vé đến hết 31/12/2026; thời gian bay nội địa đến 31/12/2026, quốc tế đến 30/06/2027. Ưu đãi tùy hạng vé, chặng bay và các giai đoạn loại trừ.",
+      "purchase_deadline": "2026-12-31",
+      "travel_deadline_domestic": "2026-12-31",
+      "travel_deadline_international": "2027-06-30",
+      "source": "https://www.vietnamairlines.com/vi-vn/thu-5-ruc-ro",
+      "source_label": "Xem Thứ Năm Rực Rỡ",
+      "verification": "verified_official",
+      "question_en": "How much can I save with Vietnam Airlines’ Thursday offer?",
+      "answer_en": "Vietnam Airlines’ Thursday offer discounts the base fare by up to 15% on domestic flights and up to 25% on international flights departing Vietnam. Buy on Thursdays through 31/12/2026. Domestic travel ends on 31/12/2026 and international travel on 30/06/2027. Fare classes, routes and blackout dates apply."
+    },
+    {
+      "id": "quick-sale-app",
+      "title": "Quick Sale App",
+      "question": "Thứ Ba đặt vé qua app Vietnam Airlines có mã giảm giá nào?",
+      "aliases": [
+        "quick sale app",
+        "appdeal",
+        "appmazing",
+        "ưu đãi thứ ba",
+        "thứ 3 app",
+        "mã giảm giá app"
+      ],
+      "answer": "Có nhé! Quick Sale App giảm tới 10% giá vé khi mua trên ứng dụng Vietnam Airlines vào Thứ Ba. Với chuyến bay nội địa, dùng mã APPDEAL, mua vào các Thứ Ba đến 29/12/2026, bay đến 31/12/2026. Với hành trình quốc tế khởi hành từ Việt Nam, dùng APPMAZING, chương trình mua và bay đến 31/12/2026. Mã có số lượng giới hạn, áp dụng theo điều kiện từng hành trình và chỉ giảm phần giá vé, không bao gồm thuế phí.",
+      "purchase_deadline": "2026-12-31",
+      "purchase_deadline_domestic": "2026-12-29",
+      "travel_deadline_domestic": "2026-12-31",
+      "travel_deadline_international": "2026-12-31",
+      "source": "https://www.vietnamairlines.com/vi-vn/app-amazing-deals-vietnam-airlines",
+      "source_label": "Xem Quick Sale App",
+      "verification": "verified_official",
+      "question_en": "What Tuesday promo codes can I use in the Vietnam Airlines app?",
+      "answer_en": "Quick Sale App offers up to 10% off the base fare. Use APPDEAL in the Vietnam Airlines app for domestic flights, with Tuesday bookings through 29/12/2026 and travel through 31/12/2026. For international flights departing Vietnam, use APPMAZING. The published booking and travel deadlines are both 31/12/2026. Codes are limited and route conditions apply. Taxes and fees are excluded."
+    },
+    {
+      "id": "lucky-monday",
+      "title": "Lucky Monday",
+      "question": "Vietnam Airlines có chương trình Lucky Monday vào thứ Hai không?",
+      "aliases": [
+        "lucky monday",
+        "ưu đãi thứ hai",
+        "khuyến mãi thứ 2",
+        "thứ hai giảm giá"
+      ],
+      "answer": "Có! Theo thông tin đang công bố cho thị trường Việt Nam, Lucky Monday ưu đãi 20% phí chọn chỗ trước và dịch vụ Sky Sofa khi đặt vé trực tuyến vào Thứ Hai, đến 28/12/2026, với giai đoạn bay đến 31/12/2026. Mức giảm 15% giá vé từng được công bố cho một số thị trường hoặc hành trình riêng, chẳng hạn chuyến khởi hành từ Hàn Quốc; không áp dụng mặc định cho tất cả chuyến bay từ Việt Nam.",
+      "purchase_deadline": "2026-12-28",
+      "travel_deadline_domestic": "2026-12-31",
+      "source": "https://www.vietnamairlines.com/en-vn/lucky-monday-vietnam",
+      "source_label": "Xem Lucky Monday",
+      "verification": "verified_official",
+      "question_en": "What does Vietnam Airlines’ Lucky Monday include?",
+      "answer_en": "In the Vietnam market, Lucky Monday offers 20% off advance seat selection and Sky Sofa when booking online on Mondays through 28/12/2026, for travel through 31/12/2026. An earlier 15% base-fare discount applied to certain markets or routes, including departures from South Korea. It does not automatically apply to flights departing Vietnam."
+    },
+    {
+      "id": "weekend-sales",
+      "title": "Weekend Sales",
+      "question": "Cuối tuần mua vé Vietnam Airlines có được giảm giá không?",
+      "aliases": [
+        "weekend sales",
+        "ưu đãi cuối tuần",
+        "vé thứ bảy",
+        "vé chủ nhật",
+        "cuối tuần giảm giá"
+      ],
+      "answer": "Có! Weekend Sales hiện có mức giảm tới 10% giá vé cho hành trình nội địa và quốc tế xuất phát từ Việt Nam, khi mua vé vào Thứ Bảy hoặc Chủ Nhật, đến hết 27/12/2026. Giai đoạn bay nội địa đến 31/12/2026; quốc tế đến 30/06/2027. Chương trình áp dụng theo chặng, hạng vé và điều kiện cụ thể.",
+      "purchase_deadline": "2026-12-27",
+      "travel_deadline_domestic": "2026-12-31",
+      "travel_deadline_international": "2027-06-30",
+      "source": "https://www.vietnamairlines.com/vi-us/week-end-sale-start",
+      "source_label": "Xem Weekend Sales",
+      "verification": "verified_official",
+      "question_en": "Does Vietnam Airlines offer weekend fare discounts?",
+      "answer_en": "Weekend Sales offers up to 10% off base fares for domestic and international flights departing Vietnam. Book on Saturdays or Sundays through 27/12/2026. Domestic travel ends on 31/12/2026 and international travel on 30/06/2027. Route, fare class and other conditions apply."
+    },
+    {
+      "id": "sale-12-12",
+      "title": "Ưu đãi 12.12",
+      "question": "Vietnam Airlines có ưu đãi dịp 12.12 hay ngày lễ đặc biệt không?",
+      "aliases": [
+        "12.12",
+        "1212",
+        "sale ngày đôi",
+        "shopeepay",
+        "ưu đãi ngày lễ",
+        "ưu đãi cuối năm"
+      ],
+      "answer": "Vietnam Airlines có các chiến dịch ưu đãi theo sự kiện, trong đó có bài đăng Sale 12.12 liên quan ShopeePay trên kênh Facebook chính thức. Tuy nhiên, ngày 12/12/2026 đã qua và Heritage chưa xác minh được điều kiện, mức ưu đãi hoặc thời hạn còn hiệu lực của chiến dịch này. Bạn nên kiểm tra bài đăng chính thức trước khi thanh toán.",
+      "purchase_deadline": "2026-12-12",
+      "source": "https://www.facebook.com/VietnamAirlines/posts/sale-1212-cu%E1%BB%91i-n%C4%83m-ch%E1%BB%91t-v%C3%A9-th%E1%BA%A3nh-th%C6%A1i-%C6%B0u-%C4%91%C3%A3i-c%E1%BB%B1c-h%E1%BB%9Di-c%C3%B9ng-shopeepay-t%E1%BA%BFt-%C4%91inh-m%C3%B9i/1658202013015713/",
+      "source_label": "Xem bài đăng 12.12",
+      "verification": "linked_source_not_fully_verified",
+      "archived": true,
+      "question_en": "Does Vietnam Airlines have a 12.12 sale or other holiday offers?",
+      "answer_en": "Vietnam Airlines promotes offers around special events, including a 12.12 post mentioning ShopeePay on its official Facebook page. The 12 December 2026 event has passed. Heritage has not verified an eligible discount, terms or any remaining validity. Check the original post for details."
+    }
+  ]
+}
