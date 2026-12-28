@@ -1,0 +1,65 @@
+---
+import Layout from '../haiphong/Layout.astro';
+import FoodTourHero from '../haiphong/FoodTourHero.astro';
+import DownloadButton from '../haiphong/DownloadButton.astro';
+---
+<Layout title="Hải Phòng iMap · Heritage"
+  description="Hải Phòng iMap — khám phá bản đồ ẩm thực và câu chuyện đất Cảng cùng Heritage.">
+  <FoodTourHero />
+  <section class="food-map-wrap content-width" id="food-map" tabindex="-1">
+    <div class="section-head"><div><p class="kicker"><span></span> KHÁM PHÁ · FOOD TOUR</p><h2>Bản đồ ẩm thực Hải Phòng.</h2></div><a class="underlined" data-url="foodMap" target="_blank" rel="noopener">Mở Food Map chính thức <span aria-hidden="true">↗</span></a></div>
+    <p class="map-disclaimer">Bản đồ tương tác minh hoạ · Vị trí và điểm ăn uống chỉ là dữ liệu mẫu, không phải dữ liệu ShopeeFood.</p>
+    <div class="map-shell">
+      <aside class="map-directory">
+        <div class="map-search"><span aria-hidden="true">⌕</span><input id="search-food" aria-label="Tìm món ngon mẫu" placeholder="Tìm món ngon…"></div>
+        <div class="map-filters" data-filters></div>
+        <p class="results-text" aria-live="polite" data-results></p>
+        <div class="map-list" data-map-list></div>
+      </aside>
+      <div class="map-canvas" aria-label="Sơ đồ tương tác minh hoạ khu vực trung tâm Hải Phòng">
+        <div class="map-stage" data-map-stage><img src="/haiphong/assets/map.svg" alt="Sơ đồ minh họa khu trung tâm thành phố và sông Cấm" width="750" height="500" class="map-background"><div class="markers" data-markers></div></div>
+        <div class="map-banner-label"><span>HẢI PHÒNG</span> · SƠ ĐỒ MINH HOẠ</div>
+        <div class="map-controls"><button data-map-action="zoom-in" aria-label="Phóng to">+</button><button data-map-action="zoom-out" aria-label="Thu nhỏ">−</button><button data-map-action="locate" aria-label="Về khu vực trung tâm" title="Về khu vực trung tâm">⌖</button><button data-map-action="expand" aria-label="Mở rộng bản đồ" title="Mở rộng bản đồ">⛶</button></div>
+        <div class="map-selection" data-map-selection hidden></div>
+        <span class="map-attribution">Sơ đồ thiết kế riêng · Không dùng để chỉ đường</span>
+      </div>
+    </div>
+  </section>
+  <section class="hero" id="download" aria-label="Smart Hải Phòng">
+    <div class="hero-copy" id="hero">
+      <div class="destination-mark"><span>Hải Phòng</span><i>Smart App</i></div>
+      <p class="kicker"><span></span> HẢI PHÒNG FOOD TOUR</p>
+      <h2>Một chạm, <br>trọn vị <em>đất Cảng.</em></h2>
+      <p class="hero-description">Tải app khám phá bản đồ ẩm thực Hải Phòng.<br><strong>NHẬN VOUCHER</strong> ưu đãi ẩm thực.</p>
+      <button class="button download-trigger main-download">Cài app ngay, nhận voucher miễn phí</button>
+      <div class="store-buttons" data-stores></div>
+      <a class="underlined" href="#food-map">Trải nghiệm bản đồ ngay trên web <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="hero-photo"><img src="/haiphong/assets/banh-da-cua.jpg" alt="Bánh đa cua Hải Phòng, bánh đa đỏ, rau xanh và gạch cua" width="512" height="512"><div class="photo-caption"><i>01 /</i> Bánh đa cua · Hương vị đất Cảng</div></div>
+    <div class="hero-app">
+      <div class="phone phone-real" aria-label="Ảnh chụp giao diện thực tế Bản đồ Ẩm thực Số trên Smart Hải Phòng">
+        <img src="/haiphong/assets/smart-haiphong-food-map.webp" alt="Giao diện thực tế Bản đồ Ẩm thực Số của Smart Hải Phòng" width="709" height="1536">
+      </div>
+      <span class="prototype-label">Giao diện thực tế · Smart Hải Phòng</span>
+      <div class="qr-area" data-qr>
+        <div data-qr-image></div><div><strong>Quét mã để tải ứng dụng.</strong><div class="qr-tabs"><button data-qr-platform="ios" class="active">iOS</button><button data-qr-platform="android">Android</button></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="signature content-width" id="food">
+    <div class="section-head"><div><p class="kicker"><span></span> ĐẶC SẢN ĐẤT CẢNG</p><h2>Hải Phòng, hôm nay ăn gì?</h2></div><p>Chọn một món ngon để bắt đầu hành trình.</p></div>
+    <div class="dishes" data-dishes></div>
+  </section>
+  <section class="tips content-width" id="heritage-tips">
+    <div class="section-head"><div><p class="kicker"><span></span> HERITAGE RECOMMENDS</p><h2>Heritage mách bạn.</h2></div><span class="section-note">Một chút bí kíp của người đất Cảng</span></div>
+    <div class="editorial-grid">
+      <button class="feature article-card" data-article="tour"><img src="/haiphong/assets/port-market.jpg" alt="Gian hàng món ăn Hải Phòng ở chợ" width="512" height="512" loading="lazy"><div class="article-shade"><p>HÀNH TRÌNH · 06 PHÚT ĐỌC</p><h3>24 giờ Food Tour đất Cảng.</h3><span>Đọc câu chuyện <i>↗</i></span></div></button>
+      <button class="article-card side-article" data-article="local"><img src="/haiphong/assets/banh-da-cua.jpg" alt="Bát bánh đa cua đậm vị" width="512" height="512" loading="lazy"><div><p>GÓC DÂN LOCAL</p><h3>Ăn như dân Hải Phòng.</h3><span>Đọc câu chuyện ↗</span></div></button>
+      <button class="article-card side-article" data-article="snack"><img src="/haiphong/assets/banh-mi-cay.jpg" alt="Bánh mì cay Hải Phòng" width="512" height="512" loading="lazy"><div><p>ĂN VẶT</p><h3>Những món ăn vặt gây thương nhớ.</h3><span>Đọc câu chuyện ↗</span></div></button>
+    </div>
+  </section>
+  <Fragment slot="extras">
+<div class="sticky-download" data-sticky hidden><DownloadButton /></div>
+<dialog id="article-dialog"><button class="dialog-close" aria-label="Đóng">×</button><div data-article-content></div><button class="button" data-article-map>Khám phá Food Map</button></dialog>
+  </Fragment>
+</Layout>

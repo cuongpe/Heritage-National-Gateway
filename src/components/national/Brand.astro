@@ -1,0 +1,11 @@
+---
+import { identity } from '../../data/national/content';
+
+interface Props { href?: string; masthead?: boolean }
+const { href = '#top', masthead = false } = Astro.props;
+---
+<a class="n-brand" {href} aria-label={identity.name}>
+  {masthead ? <span class="n-heritage-logo" aria-hidden="true"></span> : (
+    <><span>Heritage</span><small>VIETNAM iMAP</small></>
+  )}
+</a>

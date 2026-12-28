@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" preserveAspectRatio="none">
+  <defs>
+    <pattern id="blocks" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+      <rect width="44" height="44" fill="#efefe4"/>
+      <path d="M2 2H42V42H2Z" fill="#e4e4d6" stroke="#faf9f1" stroke-width="5"/>
+      <path d="M7 7H24V24H7zM28 7H37V24H28zM7 28H37V37H7z" fill="#e8e7d9"/>
+    </pattern>
+    <pattern id="blocks2" width="62" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <rect width="62" height="40" fill="#ebecdf"/>
+      <path d="M5 5H57V35H5Z" fill="#e1e4d5" stroke="#faf9f1" stroke-width="7"/>
+    </pattern>
+  </defs>
+  <rect width="750" height="500" fill="#eeefe4"/>
+  <path d="M-10 102L250 61 540 165 740 105 760 520H-10Z" fill="url(#blocks)"/>
+  <path d="M0 234L217 199 420 412 750 343V500H0Z" fill="url(#blocks2)"/>
+  <path d="M-25 65C95 138 166 35 260 76S373 151 482 115 649 36 780 84V-10H-25Z" fill="#acd0d1" stroke="#95bfc2" stroke-width="2"/>
+  <path d="M750 85c-50 14-102 50-118 96-18 52 34 79 12 129s-34 119-2 196h108Z" fill="#b5d6d6" stroke="#a4cacc" stroke-width="2"/>
+  <path d="M0 424c76-39 120-33 197 3 63 28 104 8 158-8s96-18 156 14c58 31 90 12 139 2l6 22c-59 16-96 26-157-4-63-30-89-28-149-10-65 20-106 33-160 8-72-34-119-35-190 2Z" fill="#b5d5d7" stroke="#a5c9cd" stroke-width="1.8"/>
+  <g fill="#c8dcc1" stroke="#aacaaf" stroke-width="1.5"><path d="M442 151l52-11 8 44-44 15z"/><path d="M115 191l60-21 20 50-47 24z"/><path d="M447 330l68-11 17 57-68 15z"/><path d="M230 360l64-21 14 39-64 24z"/><path d="M546 215l54-8 13 48-48 10z"/></g>
+  <g stroke="#d8d3bd" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="13"><path d="M-10 280L141 241 318 186 492 220 650 179"/><path d="M40 136l128 28 120 89 177 41 172 76"/><path d="M-15 365l175-48 166-14 175 51 145-28"/><path d="M159 102l31 117 20 88 40 117"/><path d="M340 118l-21 110 15 79 20 128"/><path d="M495 113l-8 99 26 140 66 109"/></g>
+  <g stroke="#fffefa" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="9"><path d="M-10 280L141 241 318 186 492 220 650 179"/><path d="M40 136l128 28 120 89 177 41 172 76"/><path d="M-15 365l175-48 166-14 175 51 145-28"/><path d="M159 102l31 117 20 88 40 117"/><path d="M340 118l-21 110 15 79 20 128"/><path d="M495 113l-8 99 26 140 66 109"/></g>
+  <g stroke="#e8bf88" fill="none" stroke-width="8"><path d="M-20 159L131 121 264 136 390 156 510 148 632 108"/><path d="M94 500L126 373 141 241 183 136"/><path d="M410 98l-43 110 13 100 37 112 27 78"/></g>
+  <g stroke="#fff4d4" fill="none" stroke-width="5"><path d="M-20 159L131 121 264 136 390 156 510 148 632 108"/><path d="M94 500L126 373 141 241 183 136"/><path d="M410 98l-43 110 13 100 37 112 27 78"/></g>
+  <g font-family="Arial,sans-serif" text-anchor="middle"><text x="303" y="43" fill="#528d96" font-size="14" letter-spacing="4" transform="rotate(6 303 43)">SÔNG CẤM</text><text x="711" y="254" font-size="12" fill="#528d96" letter-spacing="3" transform="rotate(-83 711 254)">SÔNG CẤM</text><text x="300" y="224" fill="#67716a" font-size="13" font-weight="bold" letter-spacing="3">HỒNG BÀNG</text><text x="431" y="276" fill="#67716a" font-size="13" font-weight="bold" letter-spacing="3">NGÔ QUYỀN</text><text x="282" y="363" fill="#67716a" font-size="13" font-weight="bold" letter-spacing="3">LÊ CHÂN</text><text x="478" y="171" fill="#799171" font-size="8">VƯỜN HOA</text><text x="477" y="357" fill="#799171" font-size="9">CÔNG VIÊN</text><text x="324" y="458" fill="#528d96" font-size="10" font-style="italic">Sông Tam Bạc</text><text x="270" y="142" fill="#85857c" font-size="8">ĐIỆN BIÊN PHỦ</text><text x="248" y="318" fill="#85857c" font-size="8">TRUNG TÂM THÀNH PHỐ</text></g>
+  <g transform="translate(705 425)" fill="none" stroke="#60716c" stroke-width="1.5"><circle cx="0" cy="0" r="20" fill="#ffffffb0"/><path d="M0-14l6 20-6-5-6 5z" fill="#ad293b" stroke="none"/><text x="0" y="-26" font-size="9" fill="#60716c" text-anchor="middle" stroke="none">B</text></g>
+</svg>

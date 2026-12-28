@@ -1,0 +1,30 @@
+---
+import PartnerWindow from './PartnerWindow.astro';
+import { bank, type PrivilegeGroup } from '../../data/national/financial-partner';
+import { translate, type Localized, type Language } from '../../data/national/locale';
+interface Props { id:PrivilegeGroup; lang:Language }
+const { id,lang } = Astro.props;
+const t = (v:Localized) => translate(v,lang);
+---
+{id==='flight' && <>
+ <a href={bank.links.lounge}>{t(['Hướng dẫn sử dụng phòng chờ (PDF)','Lounge access guide (PDF)'])}</a>
+ <PartnerWindow offer="flight">
+  <h4>Vietnam Airlines × PVcomBank</h4>
+  <p>{t(['Khách lần đầu mở thẻ tín dụng PVcomBank theo chính sách Hội viên Bông Sen Vàng, mua vé trên website hoặc ứng dụng Vietnam Airlines bằng thẻ tín dụng Mastercard PVcomBank đủ điều kiện, có thể được hoàn tiền tối đa một lần mỗi tháng.','First-time PVcomBank credit card applicants under the Lotusmiles policy may earn cashback once a month when buying tickets with an eligible PVcomBank Mastercard credit card on the Vietnam Airlines app or website.'])}</p>
+  <p>{t(['Mức 15%, tối đa 5 triệu đồng, chỉ dành cho hạng Triệu dặm hoặc Bạch Kim với doanh số vé hợp lệ từ 45 triệu đồng/tháng. Chương trình áp dụng từ 26/12/2025 đến hết 25/12/2026 hoặc đến khi hết ngân sách, tùy mốc nào đến trước.','The top rate of 15%, capped at VND 5 million, requires Million Miler or Platinum status and qualifying monthly ticket spend of VND 45 million or more. Valid 26 December 2025 to 25 December 2026 or until funds run out, whichever comes first.'])}</p>
+  <a href={bank.links.terms}>{t(['Đọc thể lệ (PDF)','Read the terms (PDF)'])}</a>
+  <a class="air" data-pv-cta="story-lotusmiles" href={bank.links.flight}>{t(['Khám phá ưu đãi vé máy bay Vietnam Airlines','Explore Vietnam Airlines ticket offers'])}</a>
+ </PartnerWindow>
+</>}
+{id==='dining' && <PartnerWindow offer="dining">
+ <h4>Madame Lam · {t(['TP. Hồ Chí Minh','Ho Chi Minh City'])}</h4>
+ <p>{t(['Tại 10 Trần Ngọc Diện, chủ thẻ tín dụng PVcomBank Mastercard đủ điều kiện được giảm 10% trên hóa đơn trước VAT, trừ đồ uống có cồn. Áp dụng đến hết 30/06/2027.','At 10 Tran Ngoc Dien, eligible PVcomBank Mastercard credit cardholders save 10% before VAT, excluding alcoholic drinks. Through 30 June 2027.'])}</p>
+ <a href={bank.links.dining}>{t(['Điều kiện tại Madame Lam','Madame Lam terms'])}</a>
+</PartnerWindow>}
+{id==='cashless' && <a href={bank.links.wow}>{t(['Kiểm tra điều kiện ưu đãi WOW','Check WOW eligibility'])}</a>}
+<style>
+ h4{font:500 22px/1.35 var(--n-serif);margin:22px 0 8px}
+ p{margin:8px 0;font:400 15px/1.7 var(--n-sans)}
+ a{font:600 14px/1.5 var(--n-sans);display:inline-block;margin-top:10px;text-decoration:underline;text-underline-offset:4px}
+ .air{display:block;color:#09636a}
+</style>

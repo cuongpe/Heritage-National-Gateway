@@ -1,0 +1,54 @@
+---
+import Photo from './Photo.astro';
+import Icon from '../shared/Icon.astro';
+import { heroSlides } from '../../data/national/content';
+import { translate, ui, type Language } from '../../data/national/locale';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
+---
+<section class="n-hero" aria-labelledby="national-title" data-national-hero data-heritage-chat-zone="immersive">
+  <h1 id="national-title" class="sr-only">{t(ui.heroTitle)}</h1>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <!-- Lift pale paper towards white while leaving dark type and saturated colours intact. -->
+      <filter id="food-tour-paper" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix type="matrix" values="
+          0 0 0 0 1
+          0 0 0 0 1
+          0 0 0 0 1
+          .6 .6 1.2 0 -1.72" />
+        <feComposite in2="SourceGraphic" operator="over" />
+      </filter>
+    </defs>
+  </svg>
+  <div class="n-hero-images">
+    {heroSlides.map((slide, index) => (
+      <div class:list={['n-slide', { 'is-current': index === 0 }]} data-slide={index} inert={index !== 0} aria-hidden={index === 0 ? undefined : 'true'}>
+        {index === 0 ? <Photo photo={slide.photo} {lang} sizes="100vw" eager /> : <template><Photo photo={slide.photo} {lang} sizes="100vw" /></template>}
+        {slide.foodTour && (
+          <>
+            <a class="n-hero-destination" href={slide.foodTour.href} aria-label={t(slide.caption)}></a>
+            <a class="n-hero-download" href={slide.foodTour.download} data-android={slide.foodTour.android} data-ios={slide.foodTour.ios}
+              aria-label={lang === 'vi' ? 'Tải ứng dụng Smart Hải Phòng' : 'Download Smart Hải Phòng'}
+              style={{
+                left: `${100 * slide.foodTour.button.x / slide.photo.width}%`,
+                top: `${100 * slide.foodTour.button.y / slide.photo.height}%`,
+                width: `${100 * slide.foodTour.button.width / slide.photo.width}%`,
+                height: `${100 * slide.foodTour.button.height / slide.photo.height}%`,
+              }}></a>
+          </>
+        )}
+      </div>
+    ))}
+  </div>
+  <div class="n-slide-controls" data-slide-controls hidden>
+    <button type="button" data-slide-prev aria-label={t(ui.previous)}><Icon name="back" size={18} /></button>
+    <div class="n-slide-indicators">
+      {heroSlides.map((slide, index) => <button type="button" data-slide-to={index} aria-label={t(slide.caption)} aria-current={index === 0 ? 'true' : undefined}><span></span></button>)}
+    </div>
+    <button type="button" data-slide-next aria-label={t(ui.next)}><Icon name="arrow" size={18} /></button>
+  </div>
+</section>
+<script>import '../../scripts/national-hero';</script>

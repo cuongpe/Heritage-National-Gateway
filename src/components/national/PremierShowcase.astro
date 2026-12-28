@@ -1,0 +1,40 @@
+---
+import { bank } from '../../data/national/financial-partner';
+import { translate, type Language, type Localized } from '../../data/national/locale';
+interface Props {lang:Language}
+const { lang } = Astro.props;
+const t = (v:Localized) => translate(v,lang);
+---
+<section id="privileges-app" class="premier" aria-labelledby="product-title">
+  <img src={bank.premierArt} alt={t(['Thẻ tín dụng PVcomBank Premier','PVcomBank Premier credit cards'])} width="2048" height="563" loading="lazy"/>
+  <div>
+    <p class="overline" lang="en">Unlock your privileges</p>
+    <h3 id="product-title">{t(['Chìa khóa cho những hành trình đáng nhớ.','The key to a memorable journey.'])}</h3>
+    <p class="support">{t(['Khám phá thế giới đặc quyền du lịch cùng thẻ tín dụng PVcomBank Premier.','Explore travel privileges with a PVcomBank Premier credit card.'])}</p>
+    <nav>
+      <a data-pv-cta="premier" href={bank.links.premier}>{t(['Khám phá PVcomBank Premier','Discover PVcomBank Premier'])} →</a>
+      <a data-pv-cta="cards" href={bank.links.cards}>{t(['Tìm hiểu quyền lợi thẻ','Explore card benefits'])}</a>
+    </nav>
+  </div>
+</section>
+<style>
+  .premier {position:relative; isolation:isolate; overflow:hidden; background:var(--pv-night); color:var(--pv-paper); display:grid; align-items:center; min-height:clamp(310px,26vw,346px); }
+  img {position:absolute; z-index:-2; width:100%; height:100%; inset:0; object-fit:cover; object-position:62% 53%}
+  .premier::before {content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,#030c19f5,#051222bb 34%,transparent 58%)}
+  .premier div {padding:30px 0 30px 5%; width:53%}
+  .overline {font:600 11px/1.5 var(--n-sans); color:#efd09a; text-transform:uppercase; letter-spacing:.18em}
+  .premier h3 {font:400 clamp(30px,3.05vw,46px)/1.1 var(--n-serif); color:inherit; margin:12px 0; max-width:21ch; letter-spacing:-.035em; text-wrap:balance}
+  .support {font:400 15px/1.55 var(--n-sans); max-width:45ch; color:#f3f1ec}
+  nav {display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px; margin-top:22px}
+  nav a {display:flex; min-height:44px; align-items:center; color:#ffe3b5; font:600 13px/1.45 var(--n-sans); text-decoration:underline; text-underline-offset:5px; text-decoration-color:#c29e66}
+  nav a:first-child {background:linear-gradient(160deg,#f7e4bf,#deb678); padding:10px 17px; color:var(--pv-night); text-decoration:none; border-radius:4px}
+  nav a:hover {filter:brightness(1.12); text-decoration:underline}
+  @media(max-width:760px) {
+    .premier{display:flex; flex-direction:column}
+    .premier::before{display:none}
+    img {position:static; width:100%; height:clamp(225px,58vw,300px); object-position:78% 50%}
+    .premier div {padding:24px; width:100%}
+    nav {margin-top:16px}
+    nav a{justify-content:center; width:100%}
+  }
+</style>

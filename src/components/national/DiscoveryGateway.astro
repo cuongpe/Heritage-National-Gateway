@@ -1,0 +1,174 @@
+---
+import Photo from './Photo.astro';
+import Icon from '../shared/Icon.astro';
+import MapSearch from './MapSearch.astro';
+import GatewaySpotlight from './GatewaySpotlight.astro';
+import { atlasBounds, featuredHubs, gatewayDestinationById, gatewayDestinations, gatewayMarker, hubSpotlight } from '../../data/national/gateway';
+import { translate, ui, type Language } from '../../data/national/locale';
+import { itineraries } from '../../data/national/itineraries';
+import { mapSpotlightPlacements } from '../../data/national/map-spotlight';
+import atlas from '../../assets/national/map/vietnam-discovery.svg?url';
+import '../../styles/national-gateway.css';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = (copy: Parameters<typeof translate>[0]) => translate(copy, lang);
+const defaultHub = featuredHubs.hanoi;
+const { destination: initial, placement } = hubSpotlight(defaultHub.hubId);
+const hubs = Object.values(featuredHubs);
+const provinces = gatewayDestinations.filter(item => item.province);
+const visibleIds = [...defaultHub.destinationList, initial.destinationId];
+const more = (id: keyof typeof itineraries) => [
+  ...itineraries[id].slice(6),
+  ...gatewayDestinations.filter(d => d.hubId===id && !itineraries[id].includes(d.destinationId)).map(d=>d.destinationId),
+].map(key => gatewayDestinationById.get(key)!);
+const atlasViewBox = [atlasBounds.x, atlasBounds.y, atlasBounds.width, atlasBounds.height].join(' ');
+const pinPlace = (pos: { x: number; y: number }) => ({
+  left: (pos.x - atlasBounds.x) / atlasBounds.width * 100 + '%',
+  top: (pos.y - atlasBounds.y) / atlasBounds.height * 100 + '%',
+});
+const atlasLabel = t(['Bản đồ Việt Nam', 'Map of Vietnam']);
+const fullMapLabel = t(['Khám phá 34 tỉnh thành trên bản đồ', 'Explore all 34 provinces and cities on the map']);
+---
+<section id="explore-vietnam" class="n-gateway n-section" data-discovery-gateway data-lang={lang}
+  data-active-hub={defaultHub.hubId} data-selected-destination={initial.destinationId} aria-labelledby="explore-title">
+  <div id="featured" class="n-gateway-anchor" aria-hidden="true"></div>
+  <div class="n-shell">
+    <header class="n-gateway-heading">
+      <p class="n-gateway-kicker">01 / DISCOVER VIETNAM</p>
+      <h2 id="explore-title">{t(ui.explore)}</h2>
+      <p>{t(['Chọn một hub để khám phá các điểm đến nổi bật trong vùng.', 'Choose a hub to explore highlights of the region.'])}</p>
+    </header>
+    <div class="n-gateway-hubs" role="group" aria-label={t(['Chọn hub bay', 'Choose a flight hub'])}>
+      {hubs.map(hub => (
+        <button class="n-gateway-hub" style={{ '--hub-position': hub.position }} type="button" data-gateway-hub={hub.hubId}
+          aria-pressed={hub.hubId === defaultHub.hubId ? "true" : "false"}>
+          <Photo photo={hub.image} {lang} sizes="(max-width: 620px) 240px, (max-width: 1000px) 33vw, 425px" decorative />
+          <span class="n-gateway-hub-copy"><small>{t(hub.description)}</small><strong>{t(hub.title)}</strong></span>
+          <span class="n-gateway-hub-indicator" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+
+    <div class="n-gateway-grid" data-heritage-chat-zone="immersive">
+      <div class="n-gateway-map">
+        <MapSearch {lang} placeholder={t(['Bạn muốn khám phá nơi nào?', 'Where would you like to explore?'])} />
+        <div class="n-gateway-atlas" data-atlas data-mode="atlas" data-camera="overview">
+          <div class="ha-stage" data-atlas-stage hidden>
+            <div class="ha-surface" data-surface tabindex="0" role="region" aria-label={atlasLabel}></div>
+            <canvas class="ha-relief" data-relief aria-hidden="true"></canvas>
+            <div class="ha-pins" data-atlas-pins></div>
+          </div>
+          <div class="ha-modes" role="group" aria-label={t(['Chế độ bản đồ','Map mode'])}>
+            <button type="button" aria-pressed="true" data-view="atlas">
+              <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="m2 6 8-4 8 4-8 4zM2 10l8 4 8-4M2 14l8 4 8-4"/></svg>Atlas 2D
+            </button>
+            <button type="button" aria-pressed="false" data-view="satellite">
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 16 9 3l8 13zM6 8l3 2 2-3M13 10l2-3 4 9h-2"/></svg>{t(['Vệ tinh 3D','Satellite 3D'])}
+            </button>
+          </div>
+          <div class="ha-tools" hidden data-tools>
+            <button type="button" data-camera-action="in" aria-label={t(ui.zoomIn)} title={t(ui.zoomIn)}>+</button>
+            <button type="button" data-camera-action="out" aria-label={t(ui.zoomOut)} title={t(ui.zoomOut)}>−</button>
+            <button type="button" data-camera-action="left" aria-label={t(['Xoay trái','Rotate left'])} title={t(['Xoay trái','Rotate left'])}>↶</button>
+            <button type="button" data-camera-action="right" aria-label={t(['Xoay phải','Rotate right'])} title={t(['Xoay phải','Rotate right'])}>↷</button>
+            <button type="button" data-camera-action="reset" aria-label={t(['Về bản đồ toàn quốc','Reset national view'])} title={t(['Về bản đồ toàn quốc','Reset national view'])}>
+              <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3m0 5h5M3 8a7 7 0 1 1 1 6"/></svg>
+            </button>
+          </div>
+          <div class="ha-note" hidden data-atlas-message role="status"></div>
+          <div class="n-gateway-atlas-title"><Icon name="compass" size={18} /><span>{atlasLabel}</span></div>
+          <div class="n-gateway-plane" role="group" aria-label={atlasLabel}>
+            <svg viewBox={atlasViewBox} class="n-gateway-map-art" aria-hidden="true">
+              <defs>
+                <linearGradient id="gateway-atlas-fade">
+                  <stop offset="0" stop-color="white" stop-opacity="0" />
+                  <stop offset=".08" stop-color="white" />
+                  <stop offset=".92" stop-color="white" />
+                  <stop offset="1" stop-color="white" stop-opacity="0" />
+                </linearGradient>
+                <mask id="gateway-atlas-mask" maskUnits="userSpaceOnUse" x={atlasBounds.x} y={atlasBounds.y} width={atlasBounds.width} height={atlasBounds.height}>
+                  <rect x={atlasBounds.x} y={atlasBounds.y} width={atlasBounds.width} height={atlasBounds.height} fill="url(#gateway-atlas-fade)" />
+                </mask>
+              </defs>
+              <image href={atlas} x="0" y="0" width="800" height="760" mask="url(#gateway-atlas-mask)" />
+              {gatewayDestinations.map(({ destinationId, coordinates }) => {
+                const point = gatewayMarker(destinationId, coordinates);
+                return <line class="n-gateway-leader" data-gateway-leader={destinationId} x1={point.anchor.x} x2={point.x}
+                  y1={point.anchor.y} y2={point.y} data-visible={visibleIds.includes(destinationId) ? "true" : "false"} />;
+              })}
+            </svg>
+            {gatewayDestinations.map(item => (
+              <button class="n-gateway-pin" type="button" data-gateway-pin={item.destinationId} aria-label={item.title}
+                aria-pressed={item.destinationId === initial.destinationId ? "true" : "false"} hidden={!visibleIds.includes(item.destinationId)}
+                style={pinPlace(gatewayMarker(item.destinationId, item.coordinates))} title={item.title}>
+                <span aria-hidden="true"></span>
+                <strong aria-hidden="true">{item.title}</strong>
+              </button>
+            ))}
+            <div class="n-gateway-place-pin" data-gateway-place-pin hidden aria-hidden="true"><span></span></div>
+          </div>
+          <p class="n-gateway-map-key"><i></i><span data-gateway-map-key>{t(defaultHub.title)}</span></p>
+        </div>
+        <div class="n-gateway-map-footer">
+          <button class="n-gateway-open-map" type="button" data-gateway-open-map><Icon name="compass" size={19} />{fullMapLabel}</button>
+          <div class="ha-directory" hidden data-directory>
+            <select aria-label={t(['Chọn tỉnh hoặc thành phố','Choose a province or city'])} data-gateway-province-select>
+              <option value="">{t(['34 tỉnh, thành','34 provinces and cities'])}</option>
+              {provinces.map(item => <option value={item.destinationId}>{item.title}</option>)}
+            </select>
+            <button type="button" data-camera-action="reset">{t(['Toàn quốc', 'Overview'])}</button>
+          </div>
+          <div class="ha-credit" hidden data-atlas-credit>
+            <span data-layer-credit="atlas"><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></span>
+            <span data-layer-credit="satellite" hidden><a href="https://www.earthdata.nasa.gov/data/tools/gibs">NASA GIBS</a> · {t(['Ảnh lưu trữ','Archive imagery'])} MODIS / Landsat WELD (1999)</span>
+            <br/><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen</a> · USGS SRTM, GMTED2010 · NOAA ETOPO1
+          </div>
+        </div>
+      </div>
+
+      <div class="n-gateway-side">
+        <div data-gateway-spotlight><GatewaySpotlight destination={initial} {placement} {lang} /></div>
+        <div class="n-gateway-found" data-gateway-found hidden>
+          <Icon name="pin" size={18} /><div><strong data-gateway-place-name></strong><p data-gateway-place-description></p><a data-gateway-place-link hidden>{t(['Xem chi tiết địa danh', 'Explore this landmark'])}</a></div>
+        </div>
+        <p class="n-gateway-sr" data-gateway-status role="status"></p>
+        {hubs.map(hub => (
+          <section class="n-gateway-list" data-gateway-list={hub.hubId} hidden={hub.hubId !== defaultHub.hubId} aria-labelledby={'gateway-list-' + hub.hubId}>
+            <h3 id={'gateway-list-' + hub.hubId}>{t(['Điểm đến từ', 'Destinations from'])} {t(hub.title)}</h3>
+            <ul>
+              {hub.destinationList.map(id => {
+                const item = gatewayDestinationById.get(id)!;
+                return <li><button type="button" data-gateway-destination={id} aria-pressed={id === initial.destinationId ? "true" : "false"}><span aria-hidden="true"></span>{item.label}</button></li>;
+              })}
+            </ul>
+            <details data-gateway-more>
+              <summary>{t(['Xem thêm điểm đến', 'See more destinations'])}</summary>
+              <ul>
+                {more(hub.hubId).map(item => (
+                  <li><button type="button" data-gateway-destination={item.destinationId} aria-pressed="false"><span aria-hidden="true"></span>{item.label}</button></li>
+                ))}
+              </ul>
+            </details>
+          </section>
+        ))}
+      </div>
+    </div>
+    <p class="n-gateway-credit">{t(['Các hub gợi ý hành trình du lịch, không biểu thị địa giới hay đường bay thẳng.', 'Hubs group travel ideas, not administrative boundaries or direct flights.'])}<br/>
+      {t(['Bản đồ minh họa', 'Illustrated map'])} · <a href="https://www.naturalearthdata.com/">Natural Earth</a>, <a href="https://www.geonames.org/">GeoNames</a> <span aria-hidden="true">|</span>
+      {t(['Ảnh Đà Nẵng', 'Đà Nẵng photo'])} · <a href="https://commons.wikimedia.org/wiki/File:%C4%90%C3%A0_N%E1%BA%B5ng_Dragon_Bridge.jpg">Person-with-No Name</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, {t(['đã cắt và giảm kích thước', 'cropped and resized'])})
+    </p>
+  </div>
+  {gatewayDestinations.map(item => <template data-gateway-detail={item.destinationId}><GatewaySpotlight destination={item} {lang} /></template>)}
+  {mapSpotlightPlacements.map((campaign, i) => {
+    const destination = gatewayDestinationById.get(campaign.destinationId);
+    return destination && campaign.status === 'approved' && campaign.visualApproved && campaign.display &&
+      <template data-campaign={i}><GatewaySpotlight {destination} placement={campaign} {lang} /></template>;
+  })}
+  <dialog class="n-gateway-dialog n-gateway-film" data-gateway-video-dialog aria-labelledby="gateway-video-title">
+    <header><h3 id="gateway-video-title">{t(['Phim Heritage', 'Heritage Film'])}</h3><form method="dialog"><button class="n-gateway-close" aria-label={t(ui.close)} value="close">×</button></form></header>
+    <div data-gateway-player></div>
+    <a data-gateway-watch-link target="_blank" rel="noopener noreferrer">{t(['Xem trên YouTube', 'Watch on YouTube'])}</a>
+  </dialog>
+</section>
+<script>import '../../scripts/discovery-gateway';</script>

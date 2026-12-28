@@ -1,0 +1,187 @@
+/* Header + Hero only. Keep the approved controls and compositions below intact. */
+.n-header, .n-hero {
+  --opening-champagne: linear-gradient(155deg, #f2ead9, #dcc9a2 62%, #c8ae7d);
+  --opening-champagne-hover: linear-gradient(155deg, #f7f0e3, #e5d5b5 62%, #d4be94);
+  --opening-petrol: linear-gradient(160deg, #365965, #254956 58%, #1d3d4b);
+}
+.n-header {
+  --logo-width: clamp(132px, 13vw, 154px);
+  min-height: 88px; padding-block: 10px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  border-bottom-color: #cab99440;
+  background: linear-gradient(180deg, #ffffff, #fffefa);
+}
+.n-header-left { gap: 12px; }
+.n-header-right { gap: 12px; }
+.national-homepage .n-header .n-header-left > a {
+  min-height: 39px; padding: 10px 14px; border-radius: 5px;
+  font-size: 9px; letter-spacing: .085em;
+  box-shadow: inset 0 1px 0 #ffffff8c, inset 0 -1px 0 #7c67491a, 0 3px 8px #263c440d;
+}
+.national-homepage .n-header .n-header-left > a:first-child {
+  --control-surface: var(--opening-champagne);
+  --control-hover: var(--opening-champagne-hover);
+  --control-ink: #403526; --control-edge: #bca57b;
+}
+.national-homepage .n-header .n-header-left > a:nth-child(2) {
+  --control-surface: var(--opening-petrol);
+  --control-hover: linear-gradient(160deg, #426775, #305663 58%, #254957);
+  --control-edge: #244956;
+}
+/* Coordinate the National gateway with the campaign without recolouring other headers. */
+.national-homepage:has(#explore-vietnam) .n-header .n-header-left > a:nth-child(2) {
+  --control-surface: linear-gradient(158deg, #2489bf 0%, #0d70aa 40%, #09588d 100%);
+  --control-hover: linear-gradient(158deg, #2999d1 0%, #0978b7 35%, #095d98 100%);
+  --control-edge: #156ca1;
+  box-shadow: inset 0 1px 0 #ffffff61, inset 0 -1px 0 #053f744d, 0 3px 8px #124d771c;
+}
+.national-homepage:has(#explore-vietnam) .n-header .n-header-left > a:nth-child(2):active {
+  box-shadow: inset 0 2px 4px #04375855;
+}
+.national-homepage .n-header-left .n-vna-lotus { background: linear-gradient(160deg, #f1e4c0, #c8ae77); }
+.national-homepage .n-menu-external .n-vna-lotus { background: #a98e5c; }
+.n-header .n-brand { width: var(--logo-width); max-width: 100%; min-height: 44px; justify-content: center; }
+.n-header .n-heritage-logo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2048 / 528;
+  background: #b39762;
+  -webkit-mask: url('/images/heritage-wordmark.webp') center / contain no-repeat;
+  mask: url('/images/heritage-wordmark.webp') center / contain no-repeat;
+}
+/* The signature and navigation share the existing masthead footprint. */
+@font-face {
+  font-family: "Be Vietnam Pro Signature";
+  src: url('/fonts/header/be-vietnam-pro-500-latin.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+.national-homepage .n-header .n-header-right {
+  --signature-ink: #214955;
+  --tracking: 1.8px;
+  --signature-size: 15px;
+  --language-size: 12px;
+  --target: 40px;
+  display: grid;
+  width: 130.4px;
+  grid-template-columns: auto 26px;
+  justify-self: end;
+  justify-content: space-between;
+  gap: 9px 0;
+  align-items: center;
+}
+.n-header-right .n-locale { display: contents; }
+.n-header-right .n-locale small {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-inline-end: calc(-1 * var(--tracking));
+  color: var(--signature-ink);
+  font: 500 var(--signature-size)/1.15 "Be Vietnam Pro Signature", var(--n-sans);
+  letter-spacing: var(--tracking);
+  white-space: nowrap;
+}
+.national-homepage .n-header .n-header-right :is(.n-language, .n-language a, .n-menu summary) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.national-homepage .n-header .n-language {
+  display: flex;
+  gap: 0;
+  justify-self: start;
+  margin-inline-start: calc(9px - var(--target) / 2);
+}
+/* Negative margins keep the typographic spacing independent of the hit areas. */
+.national-homepage .n-header .n-language a,
+.national-homepage .n-header .n-menu summary {
+  width: var(--target);
+  height: 44px;
+  margin-block: -14px;
+  color: var(--signature-ink);
+  cursor: pointer;
+}
+.national-homepage .n-header .n-language a {
+  position: relative;
+  min-width: 0;
+  font: 500 var(--language-size)/1 "Be Vietnam Pro Signature", var(--n-sans);
+  letter-spacing: .045em;
+  transition: color .2s ease;
+}
+.national-homepage .n-header .n-language a:not([aria-current], :hover, :focus-visible) { color: #727272; }
+.national-homepage .n-header .n-language [aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 11px;
+  width: 1.5em;
+  height: 1px;
+  background: #b89b64;
+}
+.national-homepage .n-header .n-menu summary {
+  margin-inline: -8px;
+  width: 42px;
+}
+.national-homepage .n-header .n-menu summary svg { width: 26px; height: 12px; stroke-width: 1.35; }
+.n-header-right .n-menu summary path:last-child { transform-origin: right center; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .n-header-right .n-menu summary path:last-child { transition: transform .24s ease; }
+  .n-header-right .n-menu summary:hover path:last-child { transform: scaleX(1.22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .national-homepage .n-header .n-language a { transition: none; }
+}
+
+.n-hero .n-slide-controls { position: absolute; inset-inline-end: clamp(28px, 5.8vw, 92px); inset-block-end: 27px; }
+/* Keep controls clear of the artwork, especially the download button on small screens. */
+.n-slide:has(.n-hero-download) > img { filter: url(#food-tour-paper); }
+.n-hero:has(.is-current .n-hero-download) {
+  background: #fcf8f1;
+  color: #50483d;
+}
+.n-hero:has(.is-current .n-hero-download) .n-slide-controls {
+  position: static; justify-content: center; padding-block: 4px;
+}
+.n-hero:has(.is-current .n-hero-download) .n-slide-controls > button {
+  background: #fffdf9; border-color: #d8cfc0; box-shadow: 0 1px 3px #4939180a;
+}
+.n-hero:has(.is-current .n-hero-download) .n-slide-controls > button:hover { background: #f3ede2; }
+.n-hero:has(.is-current .n-hero-download) .n-slide-indicators span { background: #a89e8f; }
+.n-hero:has(.is-current .n-hero-download) .n-slide-indicators [aria-current] span { background: #78572e; }
+.national-homepage .n-hero .n-slide-controls > button { min-width: 34px; min-height: 34px; border-color: #e6d5af66; background: linear-gradient(160deg, #f3e7cc1f, #142e3c5c); box-shadow: inset 0 1px 0 #ffffff29, 0 2px 6px #071c2610; }
+.national-homepage .n-hero .n-slide-controls > button:hover { background: linear-gradient(160deg, #f3e7cc35, #27465370); }
+.n-hero .n-slide-controls > button svg { width: 15px; height: 15px; stroke-width: 1.3; }
+.n-hero .n-slide-indicators span { width: 13px; height: 1px; background: #e9e3d5a6; }
+.n-hero .n-slide-indicators [aria-current] span { background: #decba2; height: 2px; }
+
+@media (max-width: 1000px) {
+  .n-header { min-height: 84px; }
+  .national-homepage .n-header .n-header-left > a { padding-inline: 10px; font-size: 8px; }
+  .n-header-left { gap: 8px; }
+  .n-header { --logo-width: clamp(108px, 14vw, 132px); }
+}
+@media (max-width: 860px) and (min-width: 621px) {
+  .n-header[data-financial-partner] { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; padding-inline: clamp(12px, 8vw - 38px, 32px); }
+}
+@media (max-width: 620px) {
+  .n-header {
+    --logo-width: 114px;
+    min-height: 76px;
+    padding: 10px max(12px, 3.5vw, env(safe-area-inset-left));
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+  }
+  .n-header .n-header-left { display: none; }
+  .national-homepage .n-header .n-header-right {
+    --signature-size: 12px;
+    --tracking: 1.25px;
+    --language-size: 11px;
+    --target: 34px;
+    width: 102px;
+    row-gap: 8px;
+  }
+  .n-hero .n-slide-controls { inset-inline: 24px auto; inset-block-end: 20px; }
+  .national-homepage .n-hero .n-slide-controls { gap: 4px; margin-left: 0; }
+  .national-homepage .n-hero .n-slide-controls > button { min-width: 32px; min-height: 32px; }
+}

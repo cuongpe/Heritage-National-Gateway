@@ -1,0 +1,36 @@
+---
+import '../../styles/financial-partner.css';
+import Brand from './Brand.astro';
+import FinancialPartnerMark from './FinancialPartnerMark.astro';
+
+interface Props { brandHref?: string }
+const { brandHref } = Astro.props;
+---
+<div class="n-header-brands">
+  <Brand href={brandHref} masthead />
+  <span aria-hidden="true"></span>
+  <FinancialPartnerMark placement="header" />
+</div>
+
+<style>
+  .n-header-brands {
+    --pv-width: 100%;
+    --brand-gap: clamp(10px, 1.4vw, 20px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    align-items: center;
+    justify-self: center;
+    gap: var(--brand-gap);
+    width: calc(2 * (var(--logo-width) + var(--brand-gap)) + 1px);
+    max-width: 100%;
+  }
+  .n-header-brands :global(.n-brand) { width: 100%; }
+  .n-header-brands > span {
+    height: clamp(32px, 3.5vw, 50px);
+    background: var(--pv-rule);
+    opacity: .65;
+  }
+  @media (max-width: 720px) {
+    .n-header-brands { --brand-gap: 7px; }
+  }
+</style>

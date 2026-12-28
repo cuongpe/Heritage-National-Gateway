@@ -1,0 +1,172 @@
+---
+import BankTravelCampaign from './BankTravelCampaign.astro';
+import PartnerWindow from './PartnerWindow.astro';
+import Photo from './Photo.astro';
+import { translate, type Localized, type Language } from '../../data/national/locale';
+import type { AirlineCampaign } from '../../data/national/offers';
+interface Props { lang: Language; campaigns: readonly AirlineCampaign[] }
+const { lang, campaigns } = Astro.props;
+const t = (value: Localized) => translate(value, lang);
+const slideNames = [...campaigns.map(c => t(c.image.alt)), 'Vietnam Airlines × PVcomBank'];
+const multiple = campaigns.length > 0;
+const play = t(['Phát trình chiếu', 'Play slideshow']);
+const pause = t(['Tạm dừng trình chiếu', 'Pause slideshow']);
+---
+<div class="n-airline-artwork" data-heritage-chat-zone="immersive" data-offer-carousel={multiple ? '' : undefined}>
+  {campaigns.map((campaign, index) => (
+    <a class="n-airline-slide" data-airline-promo data-offer-slide data-active={String(index===0)}
+      aria-label={slideNames[index]} href={campaign.bookingUrl}>
+      <Photo photo={campaign.image} {lang} sizes="(max-width:780px) 90vw, 50vw" />
+    </a>
+  ))}
+  <PartnerWindow offer="flight">
+    <div class="n-airline-slide" data-offer-slide={multiple ? '' : undefined} data-active={String(!multiple)}>
+      <BankTravelCampaign {lang}/>
+    </div>
+  </PartnerWindow>
+  {multiple && <div class="n-airline-below">
+    <div class="n-airline-controls" data-offer-controls hidden>
+      <div class="n-airline-dots" role="group" aria-label={t(['Chọn ảnh', 'Select slide'])}>
+        {slideNames.map((name, index) => (
+          <button type="button" data-offer-dot aria-label={name} aria-current={index === 0 ? 'true' : undefined}>
+            <span aria-hidden="true"></span>
+          </button>
+        ))}
+      </div>
+      <button class="n-airline-play" type="button" data-offer-play data-playing="true" data-label-play={play} data-label-pause={pause} aria-label={pause}>
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+          <path data-icon-pause d="M5 3v10m6-10v10" stroke="currentColor" stroke-width="1.5" />
+          <path data-icon-play d="m5 3 7 5-7 5Z" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+    <p class="sr-only" data-offer-announcement aria-live="polite" aria-atomic="true"></p>
+  </div>}
+</div>
+
+<script>
+  for (const carousel of document.querySelectorAll<HTMLElement>('[data-offer-carousel]')) {
+    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-offer-slide]')];
+    const dots = [...carousel.querySelectorAll<HTMLButtonElement>('[data-offer-dot]')];
+    const controls = carousel.querySelector<HTMLElement>('[data-offer-controls]');
+    const playButton = carousel.querySelector<HTMLButtonElement>('[data-offer-play]');
+    const announcement = carousel.querySelector<HTMLElement>('[data-offer-announcement]');
+    if (!controls || !playButton || slides.length < 2 || slides.length !== dots.length) continue;
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let active = 0;
+    let count = slides.length;
+    let visible = false;
+    let playing = !motion.matches;
+    let hovered = false;
+    let timer: number | undefined;
+
+    function select(index: number, announce = false) {
+      active = index;
+      slides.forEach((slide, slideIndex) => {
+        const current = slideIndex === index;
+        slide.dataset.active = String(current);
+        slide.inert = !current;
+        if (current) slide.removeAttribute('aria-hidden');
+        else slide.setAttribute('aria-hidden', 'true');
+        if (current) dots[slideIndex].setAttribute('aria-current', 'true');
+        else dots[slideIndex].removeAttribute('aria-current');
+      });
+      if (announce && announcement) announcement.textContent = dots[index].getAttribute('aria-label');
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (controls?.hidden || !playing || !visible || hovered || document.hidden) return;
+      timer = window.setTimeout(() => {
+        select((active + 1) % count);
+        schedule();
+      }, 7000);
+    }
+
+    function updateRotation() {
+      if (!playButton) return;
+      playButton.hidden = motion.matches;
+      playButton.setAttribute('aria-label', (playing ? playButton.dataset.labelPause : playButton.dataset.labelPlay) ?? '');
+      playButton.dataset.playing = String(playing);
+      schedule();
+    }
+
+    dots.forEach((dot, index) => dot.addEventListener('click', () => {
+      playing = false;
+      select(index, true);
+      updateRotation();
+    }));
+    playButton.addEventListener('click', () => {
+      playing = !playing;
+      updateRotation();
+    });
+    carousel.addEventListener('focusin', event => {
+      if (event.target === playButton) return;
+      playing = false;
+      updateRotation();
+    });
+    carousel.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      hovered = true;
+      schedule();
+    });
+    carousel.addEventListener('pointerleave', () => {
+      hovered = false;
+      schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', () => {
+      playing = !motion.matches;
+      updateRotation();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }, { threshold: .2 }).observe(carousel);
+
+    const period = carousel.querySelector<HTMLElement>('[data-bank-period]');
+    if (!period) continue;
+    const syncSlides = () => {
+      count = slides.length - Number(period.hidden);
+      controls.hidden = count < 2;
+      dots[slides.length-1].hidden = period.hidden;
+      select(active < count ? active : 0);
+      updateRotation();
+    };
+    new MutationObserver(syncSlides).observe(period, { attributes: true, attributeFilter: ['hidden'] });
+    syncSlides();
+  }
+</script>
+
+<style>
+  .n-airline-artwork {
+    display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+    min-width:0;padding:clamp(24px,2.8vw,40px) clamp(24px,2.8vw,40px) clamp(24px,2.8vw,40px) 0;
+  }
+  .n-airline-artwork:not(:has(>a, >[data-bank-period]:not([hidden]))) {display:none}
+  .n-airline-artwork > a, .n-airline-artwork > :global([data-bank-period]) {grid-area:1 / 1}
+  .n-airline-artwork > a :global(img){width:100%;height:auto;max-height:560px;object-fit:contain}
+  .n-airline-artwork[data-offer-carousel] .n-airline-slide {transition:opacity .65s ease}
+  .n-airline-slide[data-active="false"] {opacity:0;pointer-events:none}
+  .n-airline-below {grid-row:2}
+  @media(prefers-reduced-motion:reduce){
+    .n-airline-artwork[data-offer-carousel] .n-airline-slide {transition:none}
+  }
+  @media(max-width:780px){.n-airline-artwork{padding:0 3.5% 24px}}
+  .n-airline-controls { justify-content:center; margin-top:8px; display: flex; align-items: center; gap: 4px; }
+  .n-airline-dots { display: flex; }
+  .n-airline-controls button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: transparent;
+    color: var(--pv-ink);
+  }
+  .n-airline-dots button span { width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
+  .n-airline-dots button[aria-current] span { background: currentColor; }
+  .n-airline-play[data-playing="true"] [data-icon-play],
+  .n-airline-play[data-playing="false"] [data-icon-pause] { display: none; }
+</style>

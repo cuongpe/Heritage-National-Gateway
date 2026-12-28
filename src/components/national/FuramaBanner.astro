@@ -1,0 +1,32 @@
+---
+import PartnerWindow from './PartnerWindow.astro';
+import { bank } from '../../data/national/financial-partner';
+import type { Language } from '../../data/national/locale';
+
+interface Props { lang: Language }
+const vi = Astro.props.lang === 'vi';
+---
+<PartnerWindow offer="stays">
+  <a class="furama n-shell" data-pv-cta="stays" href={bank.links.stays}>
+    <img src={bank.wowArt} width="2048" height="563" alt="WOW Đúng Gu · PVcomBank" loading="lazy"/>
+    <span class="details">
+      <strong>Furama Resort {vi ? 'Đà Nẵng' : 'Da Nang'}</strong>
+      <span>{vi ? '103–105 Võ Nguyên Giáp, Ngũ Hành Sơn' : '103–105 Vo Nguyen Giap, Ngu Hanh Son'}</span>
+      <span class="link">{vi ? 'Xem ưu đãi tại Furama' : 'View the Furama offer'}</span>
+    </span>
+  </a>
+</PartnerWindow>
+<style>
+  .furama { display:grid; align-items:center; max-width:1040px; color:#102f49; background:#ffda00; text-decoration:none; }
+  .furama img { grid-area:1/1; width:100%; height:auto; }
+  .details { grid-area:1/1; position:relative; padding-left:6%; font:400 1rem/1.55 var(--n-sans); }
+  strong { display:block; text-wrap:balance; margin-bottom:.3em; font:500 clamp(1.65rem,3.15vw,2.5rem)/1.15 var(--n-serif); letter-spacing:-.035em; }
+  .link { display:block; margin-top:1.4em; font-size:.9rem; font-weight:600; text-decoration:underline; text-underline-offset:.3em; }
+  .furama:hover .link, .furama:focus-visible .link { text-decoration-thickness:2px; }
+  @media(max-width:760px) {
+    .furama { background:var(--paper); }
+    .furama img { aspect-ratio:2.5; object-fit:cover; object-position:95% center; }
+    .details { grid-area:2/1; padding:1.35rem; font-size:.9rem; }
+    .link { margin-top:1em; }
+  }
+</style>

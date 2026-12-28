@@ -1,0 +1,9 @@
+---
+import { home, story } from './paths';
+const prefix = Astro.url.pathname === home ? '' : home;
+---
+<a href={story}>Heritage Stories</a>
+<a href={prefix + '#food-map'}>Food Map</a>
+<a href={prefix + '#download'}>Smart Hải Phòng</a>
+<a href={prefix + '#food'}>Ẩm thực</a>
+<a href={prefix + '#heritage-tips'}>Heritage mách bạn</a>

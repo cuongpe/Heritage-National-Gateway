@@ -1,0 +1,27 @@
+---
+import { bank } from '../../data/national/financial-partner';
+import { translate, type Language, type Localized } from '../../data/national/locale';
+interface Props {lang:Language}
+const {lang} = Astro.props;
+const t = (v:Localized) => translate(v,lang);
+---
+<figure>
+ <a href={bank.links.flight} data-pv-cta="lotusmiles">
+  <img src={bank.flightArt} loading="lazy" width="1860" height="1500" alt={t(['1 thẻ cho vạn trải nghiệm · Hoàn tiền tới 15%, tối đa 5 triệu đồng khi mua vé Vietnam Airlines theo điều kiện PVcomBank.','PVcomBank · Up to 15% back, capped at VND 5 million on eligible Vietnam Airlines tickets.'])}/>
+ </a>
+ <figcaption>
+   <span>{t(['Đặc quyền dành cho khách hàng PVcomBank khi mua vé Vietnam Airlines.','Exclusive benefits for PVcomBank customers booking Vietnam Airlines tickets.'])}</span>
+   <a data-pv-cta="lotusmiles-terms" href={bank.links.flight}>{t(['Xem thể lệ ưu đãi','View offer terms'])} →</a>
+ </figcaption>
+</figure>
+<style>
+ figure {margin:0}
+ figure > a, img {display:block;width:100%;height:auto}
+ img {box-shadow:0 5px 16px #32210d0b;outline:1px solid #81672f1c}
+ figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;
+  margin-top:15px;color:#434e51;font:400 13px/1.55 var(--n-sans)}
+ figcaption a {font-weight:600;color:var(--pv-ink);white-space:nowrap;
+  text-decoration:underline;text-decoration-color:var(--pv-rule);text-underline-offset:5px}
+ figcaption a:hover {text-decoration-color:currentColor}
+ @media(max-width:780px){figcaption{margin-top:13px;gap:9px;font-size:14px}}
+</style>

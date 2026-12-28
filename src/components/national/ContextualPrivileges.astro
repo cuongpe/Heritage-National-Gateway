@@ -1,0 +1,41 @@
+---
+import Mark from './FinancialPartnerMark.astro';
+import { bank } from '../../data/national/financial-partner';
+import { translate, type Language, type Localized } from '../../data/national/locale';
+interface Props {lang: Language}
+const {lang} = Astro.props;
+const t = (v:Localized) => translate(v,lang);
+---
+<aside class="n-context-privileges n-context-after-selection" aria-label="Heritage Privileges" data-heritage-chat-zone="immersive">
+ <div class="n-shell n-context-shell">
+  <div class="n-context-recommendation">
+   <div class="partner-art"><Mark placement="wow"/></div>
+   <div class="n-context-copy">
+    <p class="n-context-kicker">{t(['QUYỀN LỢI TỪ ĐỐI TÁC TÀI CHÍNH','FINANCIAL PARTNER BENEFITS'])}</p>
+    <h3>Heritage Privileges × PVcomBank</h3>
+    <p>{t(['Khám phá thế giới ưu đãi WOW. Tận hưởng đặc quyền ẩm thực, nghỉ dưỡng và trải nghiệm thanh toán tiện lợi cùng PVConnect.','Discover WOW dining and resort offers, and convenient payments with PVConnect.'])}</p>
+    <small>{t(['Ưu đãi thẻ theo từng chương trình. Thanh toán QR không mặc nhiên được ưu đãi WOW.','Card terms vary. QR payments do not automatically qualify for WOW offers.'])}</small>
+   </div>
+   <div class="n-context-end">
+    <a data-pv-cta="wow" href={bank.links.wow}>{t(['Khám phá ưu đãi WOW','Explore WOW offers'])} →</a>
+    <a data-pv-cta="pvconnect" href={bank.links.qr}>{t(['Thanh toán cùng PVConnect','Pay with PVConnect'])}</a>
+   </div>
+  </div>
+ </div>
+</aside>
+<style>
+ .n-context-after-selection {position:relative; margin-block-start:calc(-1 * clamp(32px,4.2vw,64px)); padding-bottom:clamp(23px,3.2vw,46px); background:#fffdfa}
+ .n-context-shell{max-width:1260px}
+ .n-context-recommendation{display:grid; grid-template-columns:17% 1fr auto; align-items:center; gap:clamp(18px,2.6vw,36px); padding:22px 3% 22px 0; background:var(--pv-paper); border-block:1px solid var(--pv-sand); color:var(--pv-ink)}
+ .partner-art{display:grid;place-items:center; --pv-width:clamp(102px,9vw,134px); border-right:1px solid var(--pv-rule); padding:8px 14px}
+ .n-context-kicker {color:var(--pv-caption); font:600 10px/1.4 var(--n-sans);letter-spacing:.13em}
+ .n-context-copy h3{margin:5px 0; font:400 clamp(23px,2.2vw,32px)/1.16 var(--n-serif); letter-spacing:-.035em}
+ .n-context-copy p:not(.n-context-kicker){font:400 14px/1.55 var(--n-sans)}
+ small{display:block;margin-top:6px; color:#586264;font:400 12px/1.55 var(--n-sans)}
+ .n-context-end{display:grid; text-align:center; gap:3px}
+ a{display:grid;place-items:center; font:600 13px/1.4 var(--n-sans);color:#124d55; min-height:42px;text-underline-offset:5px}
+ a:first-child{padding:10px 18px;background:var(--pv-ink);color:#fffdf4;border-radius:4px}
+ a:hover,a:last-child{text-decoration:underline}
+ @media(max-width:900px){.n-context-recommendation{grid-template-columns:20% 1fr}.n-context-end{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 14px}}
+ @media(max-width:680px){.n-context-recommendation{display:grid;grid-template-columns:1fr;padding:22px;gap:15px}.partner-art{border:none;padding:0;justify-items:start;--pv-width:85px}.n-context-end{grid-column:1;display:grid}}
+</style>

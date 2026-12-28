@@ -1,0 +1,28 @@
+---
+import NationalLayout from '../layouts/NationalLayout.astro';
+import Hero from '../components/national/Hero.astro';
+import DiscoveryGateway from '../components/national/DiscoveryGateway.astro';
+import HeritagePrivileges from '../components/national/HeritagePrivileges.astro';
+import Wonders from '../components/national/Wonders.astro';
+import HeritageList from '../components/national/HeritageList.astro';
+import ContextualPrivileges from '../components/national/ContextualPrivileges.astro';
+import Offers from '../components/national/Offers.astro';
+import Footer from '../components/national/Footer.astro';
+import { nationalSettings } from '../data/national/content';
+import type { Language } from '../data/national/locale';
+
+const lang: Language = (/\/en\/?$/.test(Astro.url.pathname) || Astro.url.searchParams.get('lang') === 'en') ? 'en' : 'vi';
+const requested = Astro.url.searchParams.get('featured');
+const mode = requested === 'editorial' || requested === 'sponsored' ? requested : nationalSettings.featuredMode;
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+---
+<NationalLayout {lang} {mode} showFinancialPartner>
+  <Hero {lang} />
+  <DiscoveryGateway {lang} />
+  <HeritagePrivileges {lang} />
+  <Wonders {lang} />
+  <HeritageList {lang} />
+  <ContextualPrivileges {lang} />
+  <Offers {lang} {today} />
+  <Footer slot="footer" {lang} />
+</NationalLayout>

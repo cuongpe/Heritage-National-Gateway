@@ -1,0 +1,26 @@
+---
+import { schedules } from '../../data/national/financial-partner';
+interface Props { offer: keyof typeof schedules }
+const {offer} = Astro.props;
+---
+<div hidden data-bank-period={JSON.stringify(schedules[offer])}><slot/></div>
+<script>
+  import { available } from '../../data/national/financial-partner';
+  const sync = () => {
+    for (const node of document.querySelectorAll<HTMLElement>('[data-bank-period]')) {
+      node.hidden = !available(JSON.parse(node.dataset.bankPeriod!));
+    }
+  };
+  sync();
+  window.addEventListener('pageshow',sync);
+  document.addEventListener('visibilitychange', sync);
+  function midnight() {
+    const day = 86_400_000;
+    const remaining = day - ((Date.now() + 7 * 3600_000) % day);
+    setTimeout(() => { sync(); midnight(); }, remaining + 10);
+  }
+  midnight();
+</script>
+<style>
+  [hidden]{display:none!important}
+</style>

@@ -1,0 +1,9 @@
+/* Only the financial partnership placements inherit this paper and ink palette. */
+:where(.n-header-brands, .n-privileges, .premier, .n-context-recommendation, .n-airline-feature, .pv-story) {
+  --pv-paper: #faf8f3;
+  --pv-sand: #ede4d4;
+  --pv-rule: #b69a60;
+  --pv-ink: #153f4d;
+  --pv-night: #10283d;
+  --pv-caption: var(--national-gold-text, #8a6129);
+}

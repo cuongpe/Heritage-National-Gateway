@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="silk" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop stop-color="#e6d5b4" stop-opacity=".08"/>
+      <stop offset=".35" stop-color="#d2b579" stop-opacity=".36"/>
+      <stop offset=".56" stop-color="#fff" stop-opacity=".96"/>
+      <stop offset=".76" stop-color="#9dbfd5" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#e6f5ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pearl" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop stop-color="#adc6d7" stop-opacity=".24"/>
+      <stop offset=".35" stop-color="white" stop-opacity=".94"/>
+      <stop offset=".72" stop-color="#c1d7e4" stop-opacity=".28"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#pearl)" opacity=".46" d="M-10 517 C367 658 295 149 650 -16 L804 -16 C332 106 438 679 -10 571Z"/>
+  <g stroke="url(#silk)" stroke-width=".9">
+    <path d="M-10 554 C451 650 285 135 719 -16"/>
+    <path d="M-10 576 C405 605 329 146 675 -16"/>
+    <path d="M-10 599 C365 562 373 160 631 -16"/>
+  </g>
+  <path stroke="#fff" stroke-width="2" d="M-10 564 C432 627 306 141 697 -16"/>
+  <g stroke="url(#pearl)">
+    <path d="M-10 189 C79 6 195 117 321 -20"/>
+    <path d="M-10 161 C83 9 187 127 355 -20"/>
+    <path d="M-10 120 C115 4 204 132 394 -20"/>
+  </g>
+</svg>
