@@ -11,23 +11,55 @@ const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
 <section id="wonders" class="n-wonders n-section" aria-labelledby="wonders-title">
   <div class="n-shell">
     <div class="n-section-top">
-      <div><p class="n-eyebrow"><span>04</span> · WONDERS OF VIETNAM</p><h2 id="wonders-title">{t(ui.wonders)}</h2></div>
+      <div><p class="n-eyebrow"><span>03</span> · WONDERS OF VIETNAM</p><h2 id="wonders-title">{t(ui.wonders)}</h2></div>
       <p>{t(ui.wondersIntro)}</p>
     </div>
     <div class="n-wonder-grid">
       {wonders.map((story, index) => (
         <article class="n-wonder">
           <a href={hubHref(story.destinationId) ?? '#destination-' + story.destinationId}>
-            <div class="n-wonder-image"><Photo photo={story.photo} {lang} sizes={index === 0 ? '92vw' : '(max-width: 620px) 85vw, 42vw'} /></div>
-            <div class="n-wonder-caption"><span class="n-caption">0{index + 1} /</span><div><p>{t(story.description)}</p><h3>{t(story.title)}</h3></div><Icon name="arrow" size={20} /></div>
+            <div class="n-wonder-image"><Photo photo={story.photo} {lang} sizes={index === 0 ? '92vw' : '(max-width: 620px) 92vw, (max-width: 960px) 46vw, 23vw'} /></div>
+            <div class="n-wonder-caption"><div><p>{t(story.description)}</p><h3>{t(story.title)}</h3></div><Icon name="arrow" size={18} /></div>
           </a>
         </article>
       ))}
     </div>
-    <p class="n-photo-credit">{t(['Ảnh Ninh Bình và Hạ Long · Ảnh AI minh họa Huế · Chờ duyệt', 'Ninh Bình and Hạ Long photography · Huế AI illustration · Pending approval'])}</p>
+    <p class="n-photo-credit">{t(['Ninh Bình · Huế · Hạ Long · Hội An · Sa Pa', 'Ninh Bình · Huế · Hạ Long · Hội An · Sa Pa'])}</p>
   </div>
 </section>
 
 <style>
+  .n-wonder {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #dcd4c3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fffdfa;
+    box-shadow: 0 6px 20px #283d3408;
+  }
+  .n-wonder > a {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+  }
+  .n-wonder-caption {
+    flex: 1;
+    margin-top: 0;
+    padding: 16px 18px 18px;
+    border-top: 1px solid #e6dfd1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 12px;
+  }
+  .n-wonder-caption h3 {
+    font: 400 clamp(23px, 1.85vw, 28px)/1.17 var(--n-serif);
+    letter-spacing: -.035em;
+    color: var(--pv-ink);
+    text-wrap: balance;
+    margin-top: 6px;
+  }
   .n-wonder:first-child .n-wonder-image :global(img) { object-position: center bottom; }
 </style>

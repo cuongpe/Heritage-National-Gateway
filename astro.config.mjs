@@ -3,6 +3,18 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://heritage-vietnam-imap.minhtudo.chatgpt.site/',
+  server: {
+    host: '0.0.0.0',
+    port: 3000,
+  },
+  vite: {
+    server: {
+      allowedHosts: true,
+    },
+    preview: {
+      allowedHosts: true,
+    },
+  },
   // Share the original design system without generating the Hanoi site's pages.
   srcDir: './src/gateway',
   integrations: [{

@@ -4,8 +4,13 @@ import { identity } from '../../data/national/content';
 interface Props { href?: string; masthead?: boolean }
 const { href = '#top', masthead = false } = Astro.props;
 ---
-<a class="n-brand" {href} aria-label={identity.name}>
-  {masthead ? <span class="n-heritage-logo" aria-hidden="true"></span> : (
-    <><span>Heritage</span><small>VIETNAM iMAP</small></>
-  )}
+<a class:list={['n-brand', { 'is-masthead': masthead }]} {href} aria-label={identity.name}>
+  <img
+    class="n-heritage-logo"
+    src="/assets/aistudio/Imap-Logo_b512c3d7.png"
+    width="1536"
+    height="324"
+    alt={identity.name}
+    decoding="async"
+  />
 </a>

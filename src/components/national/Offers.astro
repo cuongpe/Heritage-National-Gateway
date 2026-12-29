@@ -13,28 +13,54 @@ const [campaign] = campaigns;
 ---
 <section id="offers" class="n-airline-offers n-section" aria-labelledby="offers-title" data-offer-state={campaign ? 'available' : 'booking'}>
   <div class="n-shell">
-    <div class="n-airline-feature" data-heritage-chat-zone="content">
-      <div class="n-airline-copy">
-        <p class="n-eyebrow"><span>06</span> · TRAVEL OFFERS</p>
-        <div class="n-airline-signature"><AirlineLockup /></div>
-        <h2 id="offers-title">{t(offerCopy.title)}</h2>
-        {campaign && <h3>{t(campaign.title)}</h3>}
-        <p class="n-airline-intro">{t(campaign?.subtitle ?? offerCopy.subtitle)}</p>
-        <a class="n-flight-link" href={campaign?.bookingUrl ?? airlineBookingUrl}>{t(offerCopy.booking)} <Icon name="arrow" /></a>
-        <p class="n-airline-booking-note">{t(offerCopy.official)}</p>
-        {campaign?.optionalTerms && <p class="n-airline-booking-note">{t(campaign.optionalTerms)}</p>}
+    <div class="n-offers-split">
+      <div class="n-airline-feature" data-heritage-chat-zone="content">
+        <div class="n-airline-copy">
+          <p class="n-eyebrow"><span>05</span> · TRAVEL OFFERS</p>
+          <div class="n-airline-signature"><AirlineLockup /></div>
+          <h2 id="offers-title">{t(offerCopy.title)}</h2>
+          {campaign && <h3>{t(campaign.title)}</h3>}
+          <p class="n-airline-intro">{t(campaign?.subtitle ?? offerCopy.subtitle)}</p>
+          <a class="n-flight-link" href={campaign?.bookingUrl ?? airlineBookingUrl}>{t(offerCopy.booking)} <Icon name="arrow" /></a>
+          <p class="n-airline-booking-note">{t(offerCopy.official)}</p>
+          {campaign?.optionalTerms && <p class="n-airline-booking-note">{t(campaign.optionalTerms)}</p>}
+        </div>
+        {campaigns.length > 0 && <AirlineOfferCarousel {lang} {campaigns} />}
       </div>
-      <AirlineOfferCarousel {lang} {campaigns} />
+      <a
+        class="n-pv-promo-card"
+        href="https://www.pvcombank.com.vn/mo-the/bong-sen-vang"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-pv-cta="lotusmiles"
+        aria-label={t(['Mở thẻ tín dụng PVcomBank Bông Sen Vàng', 'Open PVcomBank Lotusmiles credit card'])}
+      >
+        <img
+          src="/assets/aistudio/Bong_sen_vang_a275fa69.jpg"
+          width="1500"
+          height="1500"
+          loading="lazy"
+          decoding="async"
+          alt={t(['1 thẻ cho vạn trải nghiệm · Thẻ tín dụng PVcomBank hoàn tới 5 triệu đồng khi mua vé máy bay', 'PVcomBank credit card · Up to VND 5 million cashback on eligible flights'])}
+        />
+      </a>
     </div>
   </div>
 </section>
 
 <style>
-  .n-airline-offers { background:#fffdfa; padding-block:clamp(26px,3.5vw,54px) clamp(48px,6vw,96px) }
+  .n-airline-offers { background:#fffdfa; padding-block:35px }
   .n-shell {max-width:1260px}
+  .n-offers-split {
+    display:grid;
+    grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+    gap:clamp(20px,2.2vw,30px);
+    align-items:stretch;
+  }
   .n-airline-feature {
     display:grid;
-    grid-template-columns:42% minmax(0,58%);
+    height:100%;
+    grid-template-columns:minmax(0,1fr);
     align-items:center;
     color:var(--pv-ink);
     background:
@@ -42,20 +68,19 @@ const [campaign] = campaigns;
       radial-gradient(ellipse 45% 40% at 12% 107%, #f3e8d780, transparent),
       radial-gradient(ellipse 34% 76% at 46% 64%, #e6eff6a6, transparent),
       linear-gradient(132deg, #edf4f9 0%, #fff 15%, #fff 53%, #fbfcfe 91%, #f0f4f7);
-    border-block:1px solid #fff;
+    border:1px solid #dcd4c3;
     border-radius:12px;
-    box-shadow:
-      inset 0 0 0 1px #fff,
-      0 0 0 1px #dce2e780,
-      0 2px 0 #e2e7eb,
-      0 6px 12px #243f5110,
-      0 20px 42px -12px #25475926;
+    overflow:hidden;
+    box-shadow:0 6px 20px #283d3408;
   }
-  .n-airline-copy {padding:clamp(36px,4vw,64px) 6% clamp(36px,4vw,64px) 10%}
+  .n-airline-feature:has([data-offer-carousel]) {
+    grid-template-columns:46% minmax(0,54%);
+  }
+  .n-airline-copy {padding:clamp(30px,3.6vw,54px) clamp(24px,4vw,56px)}
   .n-airline-copy .n-eyebrow {display:flex;align-items:center;letter-spacing:.19em;color:var(--pv-caption);font-weight:600}
   .n-eyebrow::after {content:'';width:50px;height:1px; background:var(--pv-rule);margin-left:16px}
   .n-airline-signature {
-    display:flex;width:max-content;align-items:center; margin:clamp(26px,3vw,42px) 0 22px;
+    display:flex;width:max-content;align-items:center; margin:clamp(22px,2.4vw,32px) 0 18px;
     color:#ffea83;
     background:linear-gradient(167deg, #41a7df 0%, #0e74b6 23%, #075995 56%, #0969a7 100%);
     padding:7px 13px;
@@ -70,29 +95,63 @@ const [campaign] = campaigns;
     background:linear-gradient(155deg,#fff6ad,#ffd43a 72%,#ffca22);
   }
   .n-airline-copy h2#offers-title {
-    font:400 clamp(38px,3.7vw,56px)/1.09 var(--n-serif);letter-spacing:-.048em;
-    color:var(--pv-ink);max-width:16ch;text-wrap:balance;
+    font:400 40px/1.2 'Lora', var(--n-serif), Georgia, serif;letter-spacing:-.03em;
+    color:#153f4d;max-width:22ch;text-wrap:balance;
   }
   .n-airline-copy h3 {font-size:23px;margin-top:18px}
-  .n-airline-intro {margin:20px 0 30px;max-width:32ch;color:#465459;font:400 clamp(15px,1.17vw,18px)/1.65 var(--n-sans);text-wrap:pretty}
+  .n-airline-intro {margin:16px 0 24px;max-width:44ch;color:#465459;font:400 clamp(15px,1.15vw,17px)/1.65 var(--n-sans);text-wrap:pretty}
   .n-flight-link {display:inline-flex;align-items:center;gap:24px;font:600 14px/1.5 var(--n-sans);padding:12px 19px;
     border:1px solid var(--pv-rule);border-radius:3px;color:var(--pv-ink)}
   .n-flight-link:hover {background:var(--pv-ink);color:white;border-color:var(--pv-ink)}
   .n-flight-link :global(svg) {width:18px;height:18px}
-  .n-airline-booking-note {font:400 12px/1.6 var(--n-sans);color:#586162;margin-top:13px;max-width:43ch}
-  .n-airline-feature:not(:has([data-airline-promo], [data-bank-period]:not([hidden]))) .n-airline-copy {
-    grid-column:1/-1; padding-inline:6%; text-align:center;justify-items:center;display:grid;
+  .n-airline-booking-note {font:400 12px/1.6 var(--n-sans);color:#586162;margin-top:13px;max-width:46ch}
+  .n-pv-promo-card {
+    display:block;
+    width:100%;
+    height:100%;
+    aspect-ratio:1 / 1;
+    min-width:0;
+    overflow:hidden;
+    border:1px solid #dcd4c3;
+    border-radius:12px;
+    background:#ffdc00;
+    box-shadow:0 6px 20px #283d3408;
+    transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .n-pv-promo-card:hover {
+    transform:translateY(-2px);
+    box-shadow:
+      0 0 0 1px #c5a36a80,
+      0 12px 28px -8px #25475933;
+  }
+  .n-pv-promo-card img {
+    display:block;
+    width:100%;
+    height:100%;
+    aspect-ratio:1 / 1;
+    object-fit:cover;
+  }
+  @media (max-width:900px){
+    .n-offers-split {
+      grid-template-columns:100%;
+    }
+    .n-airline-feature:has([data-offer-carousel]) {
+      grid-template-columns:100%;
+    }
+    .n-pv-promo-card {
+      max-width:480px;
+      margin-inline:auto;
+      width:100%;
+    }
   }
   @media (max-width:780px){
     .n-airline-feature {
-      grid-template-columns:100%;
       background-size:185% 55%, 100% 54%, 100% 60%, 100% 100%;
       background-repeat:no-repeat;
       background-position:left top, left top, right top, center;
     }
-    .n-airline-copy {padding:30px 6% 26px}
-    .n-airline-copy h2#offers-title{font-size:clamp(33px,9.4vw,44px)}
-    .n-airline-signature {margin:22px 0 16px}
+    .n-airline-copy {padding:28px 6%}
+    .n-airline-signature {margin:20px 0 16px}
     .n-airline-intro {margin:14px 0 19px}
   }
 </style>

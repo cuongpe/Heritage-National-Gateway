@@ -14,7 +14,7 @@ const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
   <div class="n-shell n-list-shell">
     <header class="n-section-top n-list-heading">
       <div>
-        <p class="n-eyebrow"><span>05</span> — HERITAGE LIST</p>
+        <p class="n-eyebrow"><span>04</span> — HERITAGE LIST</p>
         <h2 id="heritage-list-title"><a href={listingHref(lang)}>{t(['Những lựa chọn của Heritage.', 'The Heritage selection.'])}</a></h2>
       </div>
       <p>{t(['Những địa chỉ đáng trải nghiệm, được Heritage tuyển chọn cho hành trình khám phá Việt Nam.', 'Memorable places to experience, chosen by Heritage for your journey through Vietnam.'])}</p>
@@ -56,10 +56,9 @@ const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
   .n-list-heading { gap: 24px; margin-bottom: clamp(24px, 3vw, 40px); }
   .n-list-heading h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
   .n-list-heading > p { max-width: 34ch; font-size: 14px; line-height: 1.65; }
-  .n-list-spread { display: grid; grid-template-columns: minmax(0, 1.73fr) minmax(0, 1fr); gap: clamp(18px, 2vw, 28px); }
-  .n-list-spread article { display: flex; flex-direction: column; min-width: 0; }
-  .n-list-stays { padding-top: clamp(22px, 2.4vw, 36px); }
-  .n-list-window { position: relative; isolation: isolate; overflow: hidden; flex: 1; display: flex; align-items: end; min-width: 0; }
+  .n-list-spread { display: grid; grid-template-columns: minmax(0, 1.73fr) minmax(0, 1fr); align-items: stretch; gap: clamp(18px, 2vw, 28px); }
+  .n-list-spread article { display: flex; flex-direction: column; height: 100%; min-width: 0; }
+  .n-list-window { position: relative; isolation: isolate; overflow: hidden; flex: 1; display: flex; align-items: end; min-width: 0; border: 1px solid #dcd4c3; border-radius: 12px; box-shadow: 0 6px 20px #283d3408; }
   .n-list-window :global(img) {
     position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover;
     transition: transform .38s ease;
@@ -69,7 +68,7 @@ const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
   .n-list-cover {
     --list-cover-inline: clamp(23px, 4.3vw, 58px);
     --list-cover-bottom: clamp(24px, 3.4vw, 46px);
-    min-height: clamp(450px, 39vw, 560px); padding: 150px var(--list-cover-inline) var(--list-cover-bottom);
+    min-height: clamp(440px, 36vw, 520px); padding: 150px var(--list-cover-inline) var(--list-cover-bottom);
     color: #fffaf0; background: #253330;
   }
   .n-list-cover :global(img) { object-position: 50% 45%; }
@@ -84,7 +83,7 @@ const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
   .n-list-teaser { font-size: 13px; line-height: 1.6; margin-bottom: 17px; max-width: 47ch; }
   .n-list-cover .n-list-teaser { max-width: 54ch; text-wrap: pretty; }
   .n-list-hotel {
-    min-height: clamp(405px, 34vw, 515px); padding: 140px 0 clamp(17px, 2vw, 29px);
+    min-height: clamp(440px, 36vw, 520px); padding: 140px 0 clamp(17px, 2vw, 29px);
     background: #66584a;
   }
   .n-list-hotel :global(img) { object-position: 50% 44%; }
@@ -114,7 +113,7 @@ const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
     .n-list-hotel-copy { width: 87%; }
   }
   @media (max-width: 680px) {
-    .n-heritage-list { padding-block: 52px; }
+    .n-heritage-list { padding-block: 35px; }
     .n-list-heading { gap: 10px; }
     .n-list-spread { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .n-list-stays { padding-top: 0; }

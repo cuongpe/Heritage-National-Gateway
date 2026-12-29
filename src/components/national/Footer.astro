@@ -74,6 +74,8 @@ const terms = {
   .n-signature-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .9fr) minmax(0, 1.15fr) minmax(0, .9fr); gap: clamp(18px, 3vw, 45px); }
   .n-signature-three { grid-template-columns: minmax(0, 1.28fr) repeat(2, minmax(0, 1fr)); }
   .n-signature-intro > p { font: 400 clamp(22px, 2.2vw, 31px)/1.24 var(--n-serif); margin-block: 18px 11px; max-width: 16ch; color: var(--n-ink); }
+  .n-signature-intro :global(.n-brand) { align-items: flex-start; justify-content: flex-start; width: auto; max-width: 100%; margin-inline: 0 auto; }
+  .n-signature-intro :global(.n-heritage-logo) { width: min(100%, 260px); height: auto; object-fit: contain; object-position: left center; margin-left: 0; }
   .n-signature-intro > small { font-size: 12px; display: block; max-width: 35ch; color: #5e5b51; }
   .n-signature-grid h2 { font: 600 10px/1.5 var(--n-sans); letter-spacing: .13em; text-transform: uppercase; color: var(--n-gold); margin: 5px 0 13px; }
   .n-signature-grid nav a { display: flex; align-items: center; width: fit-content; min-height: 30px; padding: 5px 0; font-size: 12px; line-height: 1.42; }
