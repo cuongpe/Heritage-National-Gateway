@@ -2,9 +2,8 @@
 import NationalLayout from '../layouts/NationalLayout.astro';
 import Hero from '../components/national/Hero.astro';
 import DiscoveryGateway from '../components/national/DiscoveryGateway.astro';
-import HeritagePrivileges from '../components/national/HeritagePrivileges.astro';
 import Wonders from '../components/national/Wonders.astro';
-import PvcomBankCardBanner from '../components/national/PvcomBankCardBanner.astro';
+import VisitCity from '../components/national/VisitCity.astro';
 import HeritageList from '../components/national/HeritageList.astro';
 import Offers from '../components/national/Offers.astro';
 import Footer from '../components/national/Footer.astro';
@@ -16,13 +15,31 @@ const requested = Astro.url.searchParams.get('featured');
 const mode = requested === 'editorial' || requested === 'sponsored' ? requested : nationalSettings.featuredMode;
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
 ---
-<NationalLayout {lang} {mode} showFinancialPartner>
+<NationalLayout {lang} {mode}>
   <Hero {lang} />
   <DiscoveryGateway {lang} />
-  <HeritagePrivileges {lang} />
   <Wonders {lang} />
-  <PvcomBankCardBanner {lang} />
+  <VisitCity {lang} />
   <HeritageList {lang} />
   <Offers {lang} {today} />
   <Footer slot="footer" {lang} />
 </NationalLayout>
+<style is:global>
+#taste,#wonders{padding-block:35px;background:white;color:var(--pv-ink)}
+:is(#taste,#wonders)>.n-shell{max-width:1260px}
+:is(#taste,#wonders) .n-section-top{display:block;padding:0;margin:0 0 clamp(22px,2.1vw,32px);border:0;text-align:left}
+:is(#taste,#wonders) .n-section-top .n-eyebrow{font:600 11px/1.45 var(--n-sans);letter-spacing:.16em;color:#166262;margin:0}
+:is(#taste,#wonders) .n-section-top h2{font:400 40px/1.2 'Lora',var(--n-serif),Georgia,serif;letter-spacing:-.03em;color:#153f4d;margin:13px 0 0;max-width:none}
+:is(#taste,#wonders) .n-section-top>p{font:400 12px/1.45 var(--n-sans);color:#596b6c;margin:13px 0 0;max-width:none;text-align:left}
+#taste .n-list-spread{gap:clamp(15px,1.5vw,22px)}
+#taste .n-list-window h3,#wonders .n-wonder-caption h3{font:400 clamp(23px,1.85vw,28px)/1.17 var(--n-serif);letter-spacing:-.035em}
+@media(min-width:681px){#taste .n-list-spread{grid-template-columns:1fr 1.5fr}}
+@media(max-width:600px){:is(#taste,#wonders) .n-section-top .n-eyebrow{font-size:10px;letter-spacing:.12em}}
+</style>
+<style is:global>
+#wonders .n-wonder-caption p{font:600 10px/1.45 var(--n-sans);letter-spacing:.16em;text-transform:uppercase;color:#166262}
+#wonders .n-wonder-caption h3{margin:7px 0;color:#153f4d}
+@media(min-width:961px){#wonders .n-wonder-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:960px){#wonders .n-wonder:first-child{grid-column:1/-1}#wonders .n-wonder:first-child .n-wonder-image{aspect-ratio:3/2}}
+@media(max-width:600px){#wonders .n-wonder-caption h3{font-size:25px}}
+</style>

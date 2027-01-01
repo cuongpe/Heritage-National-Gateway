@@ -13,6 +13,7 @@ export function setupHeritageChatVisibility(options: {
   focusFallback: () => void;
 }) {
   const { root, tab, drawer, headerBottom, sizeDrawer, focusFallback } = options;
+  const journey = document.querySelector<HTMLElement>('[data-journey]');
   const mobile = matchMedia('(max-width: 767px)');
   const openMenus = 'dialog[open], .mobile-menu[open], .n-menu[open]';
   const regions = new Set<Element>();
@@ -41,6 +42,7 @@ export function setupHeritageChatVisibility(options: {
   function placeTab() {
     if (drawer.open) sizeDrawer();
     if (!ready || drawer.open || document.querySelector(openMenus)) {
+      if (journey) tab.style.removeProperty('opacity');
       showTab(undefined);
       return;
     }
@@ -56,6 +58,24 @@ export function setupHeritageChatVisibility(options: {
       compactSize: parseFloat(css.getPropertyValue('--heritage-compact-size')),
       compactOnly: mobile.matches,
     };
+    if (journey) {
+      const rect = journey.getBoundingClientRect();
+      const progress = 1 - (rect.bottom - viewport.top) / rect.height;
+      const minTop = Math.max(viewport.top, rect.bottom) + 8;
+      const compact = mobile.matches || viewport.bottom - minTop < viewport.verticalHeight;
+      const size = compact ? viewport.compactSize : viewport.verticalHeight;
+      if (progress < .5 || viewport.bottom - minTop < size) {
+        tab.style.opacity = '0';
+        tab.style.visibility = 'hidden';
+        showTab(undefined);
+        return;
+      }
+      tab.style.removeProperty('visibility');
+      tab.style.opacity = String(Math.min(1, .35 + (progress - .5) * 1.3));
+      showTab({mode: compact ? 'compact' : 'vertical',
+        position: Math.max(minTop + size / 2, height / 2) / height});
+      return;
+    }
     const naturalDock = viewport.compactOnly ? { ...centerDock, mode: 'compact' as const } : centerDock;
     const margin = bannerHidden ? 20 : 6;
     const bannerRects = immersive.map(element => element.getBoundingClientRect()).filter(rect => rect.width && rect.height);

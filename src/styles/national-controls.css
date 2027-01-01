@@ -41,7 +41,7 @@
 .national-homepage .n-button { gap: 22px; padding: 13px 23px; min-height: 48px; font-weight: 500; letter-spacing: .09em; }
 .national-homepage .n-text-link { padding: 10px 14px; gap: 15px; font-size: 10px; font-weight: 500; letter-spacing: .08em; }
 .national-homepage :is(.n-button, .n-text-link) svg { width: 16px; height: 16px; stroke-width: 1.35; }
-.national-homepage :is(.n-hero, .n-seasonal-image) .n-button:focus-visible { outline-color: #f6ead1; }
+.national-homepage .n-seasonal-image .n-button:focus-visible { outline-color: #f6ead1; }
 .national-homepage .n-header-left > a { min-height: 40px; display: inline-flex; align-items: center; padding: 10px 14px; font-size: 9px; letter-spacing: .1em; }
 
 .national-homepage .n-language { padding: 3px; gap: 1px; border: 1px solid #c4bda940; border-radius: 6px; background: #f8f7f3; box-shadow: inset 0 1px 3px #293f4808; }
@@ -55,12 +55,6 @@
 .national-homepage .n-mode-switch a { min-height: 40px; padding: 7px 14px; font-size: 10px; letter-spacing: .025em; border-color: transparent; background: transparent; box-shadow: none; white-space: nowrap; }
 .national-homepage .n-mode-switch [aria-current] { background: var(--control-surface); border-color: var(--control-edge); box-shadow: inset 0 1px 0 #ffffff26, 0 2px 5px #19354020; }
 .national-homepage .n-mode-switch a:hover { box-shadow: inset 0 1px 0 #ffffff40; }
-
-.national-homepage .n-slide-controls { gap: 5px; }
-.national-homepage .n-slide-controls > button { min-width: 36px; min-height: 36px; border: 1px solid #e1d5bc59; border-radius: 4px; background: linear-gradient(180deg, #ffffff1a, #102e3940); box-shadow: inset 0 1px 0 #ffffff24; }
-.national-homepage .n-slide-controls > button:hover { background: #ffffff2a; }
-.national-homepage .n-slide-indicators button { min-width: 24px; }
-.national-homepage .n-slide-indicators [aria-current] span { background: var(--national-champagne); }
 .national-homepage .n-map-reset { padding-inline: 13px; color: var(--national-petrol-deep); font-size: 10px; }
 .national-homepage .n-map-touch { padding: 8px 12px; min-height: 40px; color: var(--national-petrol-deep); text-decoration: none; }
 .national-homepage .n-map-touch[aria-pressed="true"] { background: var(--national-control-petrol); color: #fff; border-color: #254e5d; }

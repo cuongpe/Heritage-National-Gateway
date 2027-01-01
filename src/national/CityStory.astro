@@ -1,0 +1,34 @@
+---
+import NationalLayout from '../layouts/NationalLayout.astro';
+import Footer from '../components/national/Footer.astro';
+const en = /\/en\/?$/.test(Astro.url.pathname);
+const lang = en ? 'en' : 'vi';
+const homeHref = en ? '/en/' : '/';
+const title = en ? 'Ho Chi Minh City' : 'Thành phố Hồ Chí Minh';
+const lead = en ? 'Before the first ferry crosses the Saigon River, someone has already set a stool on the pavement and put the kettle on. My favourite hour in the city begins with the quiet clink of a spoon against a glass.' : 'Chuyến đò đầu ngày còn chưa rời bến, ai đó đã kê chiếc ghế thấp ra vỉa hè, đặt ấm nước lên bếp. Giờ tôi thích nhất ở thành phố này bắt đầu bằng tiếng thìa khẽ chạm vào thành ly.';
+---
+<NationalLayout {lang} mode="auto" {homeHref} brandHref={homeHref} pageTitle={title+' | Heritage Stories'}>
+  <article class="city-story">
+    <header>
+      <span>Heritage Stories</span>
+      <h1>{title}</h1>
+    </header>
+    <img src="/journey/landmark.webp" width="2046" height="877" alt={en?'Landmark 81 above the clouds':'Landmark 81 giữa tầng mây'} fetchpriority="high"/>
+    <div class="prose">
+      <p>{lead}</p>
+      <!-- Article body -->
+      <a href={homeHref+'#explore-vietnam'}>{en?'Explore the Ho Chi Minh City hub':'Khám phá Hub TP.HCM'}</a>
+    </div>
+  </article>
+  <Footer slot="footer" {lang} {homeHref}/>
+</NationalLayout>
+<style>
+.city-story{background:#fffdfa;color:#153f4d}
+header{text-align:center;padding:clamp(32px,5vw,70px) 20px}
+span{font:600 11px/1.5 var(--n-sans);letter-spacing:.22em;color:#926b2f;text-transform:uppercase}
+.n-body main .city-story h1{margin:14px auto 0;font:400 clamp(36px,5.6vw,88px)/1.15 var(--n-serif);letter-spacing:-.035em;text-wrap:balance;color:#153f4d}
+img{width:100%;height:auto;max-height:68vh;object-fit:cover}
+.prose{max-width:740px;margin:auto;padding:clamp(32px,5vw,60px) 24px;text-align:center}
+p{font:italic 400 clamp(20px,2vw,28px)/1.65 var(--n-serif);text-wrap:pretty}
+.prose a{display:inline-block;margin-top:34px;color:#166262;border-bottom:1px solid #ba9c62;padding-bottom:5px;font-size:14px}
+</style>

@@ -10,7 +10,7 @@ test('national companion gives curated suggestions for the five sample questions
     for (const [index, lang] of (['vi', 'en'] as const).entries()) {
       const reply = await getCompanionReply(prompt.question[index], lang);
       assert.equal(reply.kind, 'editorial', prompt.id + ' ' + lang);
-      assert.equal(reply.href, prompt.id === 'hanoi' ? 'https://heritage-imap-ha-noi.minhtudo.chatgpt.site/hanoi/heritage-mach-ban/' : '#destination-' + prompt.id);
+      assert.equal(reply.href, prompt.id === 'hanoi' ? '/hanoi/heritage-mach-ban/' : '#destination-' + prompt.id);
     }
   }
 });

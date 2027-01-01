@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://heritage-vietnam-imap.minhtudo.chatgpt.site/',
+  site: 'https://heritage-imap.motionmediavn.com/',
   server: {
     host: '0.0.0.0',
     port: 3000,
@@ -15,14 +15,23 @@ export default defineConfig({
       allowedHosts: true,
     },
   },
-  // Share the original design system without generating the Hanoi site's pages.
+
   srcDir: './src/gateway',
   integrations: [{
     name: 'national-gateway',
     hooks: {
       'astro:config:setup': ({ injectRoute }) => {
+        for (const page of ['index', 'map', 'heritage-mach-ban', 'places/[slug]']) {
+          injectRoute({
+            pattern: '/[destination]' + (page === 'index' ? '' : '/' + page),
+            entrypoint: './src/pages/[destination]/' + page + '.astro',
+            prerender: true,
+          });
+        }
         injectRoute({ pattern: '/en', entrypoint: './src/national/Preview.astro', prerender: true });
+        injectRoute({ pattern: '/privileges/cashback-platinum/en', entrypoint: './src/gateway/pages/privileges/cashback-platinum.astro', prerender: true });
         for (const [path, page] of [
+          ['/heritage-stories/thanh-pho-ho-chi-minh', 'CityStory'],
           ['/heritage-listing', 'Listing'],
           ['/am-thuc', 'Cuisine'],
           ['/luu-tru', 'Stays'],

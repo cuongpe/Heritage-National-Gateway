@@ -12,7 +12,7 @@ test('All Gateway pages expose their approved accessible home logos', () => {
     if (page.replaceAll('\\', '/').startsWith('haiphong/')) {
       const brand = html.match(/<header[^>]*>[\s\S]*?<\/header>/)?.[0] ?? '';
       assert.equal(brand.match(/class="n-brand"/g)?.length, 1);
-      assert(brand.includes('href="https://heritage-vietnam-imap.minhtudo.chatgpt.site/" aria-label="Heritage Vietnam iMAP — Trang chủ toàn quốc"'));
+      assert(brand.includes('href="/" aria-label="Heritage Vietnam iMAP — Trang chủ toàn quốc"'));
       assert(brand.includes('VIETNAM iMAP'));
       continue;
     }

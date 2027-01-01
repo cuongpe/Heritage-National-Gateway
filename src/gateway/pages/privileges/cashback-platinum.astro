@@ -9,12 +9,12 @@ import hueRainBalcony from '../../../assets/images/hue_rain_balcony_179851984360
 import kimLongTea from '../../../assets/images/kim_long_garden_tea_1798519844019.jpg';
 import hueRiverDinner from '../../../assets/images/hue_lantern_river_dinner_1798519844226.jpg';
 import phuBaiGifts from '../../../assets/images/phu_bai_hue_gifts_1798519844776.jpg';
-import dalatVillaBalcony from '../../../assets/images/dalat_pine_villa_balcony_1798519845033.jpg';
 
-const lang = 'vi' as const;
-const homeHref = '/';
+const en = /\/en\/?$/.test(Astro.url.pathname);
+const lang = en ? 'en' : 'vi';
+const homeHref = en ? '/en/' : '/';
 const cashbackUrl = 'https://www.pvcombank.com.vn/san-pham/ca-nhan/dich-vu-the/the-tin-dung-quoc-te-pvcombank-cashback-platinum';
-const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage × PVcomBank';
+const pageTitle = en ? 'Saving a Little for the Journeys Ahead · Heritage × PVcomBank' : 'Để dành một chút cho những chuyến đi · Heritage × PVcomBank';
 ---
 <NationalLayout
   {lang}
@@ -34,36 +34,36 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
         src={hueRainBalcony.src}
         width={hueRainBalcony.width}
         height={hueRainBalcony.height}
-        alt="Buổi sáng mưa nhẹ nhìn ra sông Hương từ ban công gỗ tại Huế"
+        alt={en ? "A rainy morning on a wooden balcony overlooking the Perfume River in Huế" : "Buổi sáng mưa nhẹ nhìn ra sông Hương từ ban công gỗ tại Huế"}
         fetchpriority="high"
         decoding="async"
       />
       <div class="cb-hero-scrim" aria-hidden="true"></div>
       <div class="cb-hero-inner n-shell">
-        <a class="cb-back-top" href="/#heritage-privileges">← Đặc quyền hành trình</a>
+        <a class="cb-back-top" href={homeHref+'#heritage-privileges'}>{en ? "← Travel privileges" : "← Đặc quyền hành trình"}</a>
         <p class="cb-kicker">Heritage × PVcomBank · Cashback Platinum</p>
-        <h1>Để dành một chút<br />cho những chuyến đi</h1>
-        <p class="cb-dek">Có những chuyến đi bắt đầu từ rất lâu trước khi người ta đặt vé máy bay.</p>
-        <p class="cb-byline">Bài viết hợp tác thương hiệu · 5 phút đọc</p>
+        <h1>{en ? "Saving a little" : "Để dành một chút"}<br />{en ? "for the journeys ahead" : "cho những chuyến đi"}</h1>
+        <p class="cb-dek">{en ? "Some journeys begin long before you book a flight." : "Có những chuyến đi bắt đầu từ rất lâu trước khi người ta đặt vé máy bay."}</p>
+        <p class="cb-byline">{en ? "Brand partnership · 5 min read" : "Bài viết hợp tác thương hiệu · 5 phút đọc"}</p>
       </div>
     </header>
 
     <!-- Chapter 1: Opening -->
     <section class="cb-prose" data-reveal>
-      <p class="cb-dropcap">Có những chuyến đi bắt đầu từ rất lâu trước khi người ta đặt vé máy bay. Chuyến đi Huế của chúng tôi bắt đầu từ một buổi chiều đi siêu thị.</p>
-      <p>Vợ tôi có một thói quen khá thú vị. Mỗi khi nhận được một khoản tiền hoàn lại từ những lần chi tiêu bằng chiếc thẻ tín dụng của mình, nàng lại quy đổi chúng ra một thứ gì đó ở một nơi rất xa nhà. Một bữa tối bên sông Hương, một buổi trà chiều trong khu vườn của một ngôi biệt phủ cũ, hay đôi khi chỉ là hai ly cà phê muối ở góc phố nào đó của Huế.</p>
-      <p>Tôi vẫn thường trêu nàng rằng, bằng cách ấy, chúng tôi đã ăn tối ở Huế ít nhất mười lần trong năm nay, dù chưa một lần rời Hà Nội.</p>
-      <p class="cb-beat">Cho đến một ngày, chúng tôi thực sự đến Huế.</p>
+      <p class="cb-dropcap">{en ? "Some journeys begin long before you book a flight. Our trip to Huế began one afternoon at the supermarket." : "Có những chuyến đi bắt đầu từ rất lâu trước khi người ta đặt vé máy bay. Chuyến đi Huế của chúng tôi bắt đầu từ một buổi chiều đi siêu thị."}</p>
+      <p>{en ? "My wife has a habit I’ve always found rather charming. Whenever she gets cashback on her credit card, she works out what it would buy us somewhere far from home. Dinner by the Perfume River, afternoon tea in the garden of an old family home, sometimes just two glasses of salted coffee on a street corner in Huế." : "Vợ tôi có một thói quen khá thú vị. Mỗi khi nhận được một khoản tiền hoàn lại từ những lần chi tiêu bằng chiếc thẻ tín dụng của mình, nàng lại quy đổi chúng ra một thứ gì đó ở một nơi rất xa nhà. Một bữa tối bên sông Hương, một buổi trà chiều trong khu vườn của một ngôi biệt phủ cũ, hay đôi khi chỉ là hai ly cà phê muối ở góc phố nào đó của Huế."}</p>
+      <p>{en ? "I used to tease her that, by her reckoning, we’d already had dinner in Huế at least ten times that year without once leaving Hanoi." : "Tôi vẫn thường trêu nàng rằng, bằng cách ấy, chúng tôi đã ăn tối ở Huế ít nhất mười lần trong năm nay, dù chưa một lần rời Hà Nội."}</p>
+      <p class="cb-beat">{en ? "Then one day, we actually went." : "Cho đến một ngày, chúng tôi thực sự đến Huế."}</p>
     </section>
 
     <hr class="cb-divider" aria-hidden="true" />
 
     <!-- Chapter 2: Morning on Perfume River -->
     <section class="cb-prose" data-reveal>
-      <p>Huế đón chúng tôi bằng một cơn mưa nhỏ, thứ mưa khiến người ta có đủ lý do để trì hoãn mọi dự định mà chẳng lấy gì làm áy náy.</p>
-      <p>Khách sạn chúng tôi ở có một ban công nhìn ra sông Hương. Buổi sáng, trong lúc đợi bữa điểm tâm được dọn lên, tôi ngồi nhìn một chiếc thuyền nhỏ đi ngang qua khung cửa. Nó đi chậm đến mức tôi kịp đọc hết mấy trang sách, ngẩng lên, và thấy nó vẫn còn ở đấy.</p>
-      <p>Nàng bảo, ở Hà Nội, vào giờ này, chúng tôi đã kịp đưa con đến trường, mua hai cốc cà phê, trả lời vài tin nhắn công việc và ít nhất một lần phàn nàn về chuyện tắc đường.</p>
-      <p>Ở Huế, chúng tôi vừa quyết định xong sẽ ăn gì vào bữa sáng.</p>
+      <p>{en ? "Huế greeted us with a light rain, the kind that gives you every excuse to put off all your plans without feeling the least bit guilty." : "Huế đón chúng tôi bằng một cơn mưa nhỏ, thứ mưa khiến người ta có đủ lý do để trì hoãn mọi dự định mà chẳng lấy gì làm áy náy."}</p>
+      <p>{en ? "Our hotel room had a balcony overlooking the Perfume River. That morning, while we waited for breakfast, I watched a little boat cross the window. It moved so slowly that I had time to read several pages of my book, look up and find it still there." : "Khách sạn chúng tôi ở có một ban công nhìn ra sông Hương. Buổi sáng, trong lúc đợi bữa điểm tâm được dọn lên, tôi ngồi nhìn một chiếc thuyền nhỏ đi ngang qua khung cửa. Nó đi chậm đến mức tôi kịp đọc hết mấy trang sách, ngẩng lên, và thấy nó vẫn còn ở đấy."}</p>
+      <p>{en ? "Back in Hanoi, she said, by now we’d have dropped the children off at school, bought two coffees, answered a few messages from work and complained about the traffic at least once." : "Nàng bảo, ở Hà Nội, vào giờ này, chúng tôi đã kịp đưa con đến trường, mua hai cốc cà phê, trả lời vài tin nhắn công việc và ít nhất một lần phàn nàn về chuyện tắc đường."}</p>
+      <p>{en ? "In Huế, we’d just decided what to have for breakfast." : "Ở Huế, chúng tôi vừa quyết định xong sẽ ăn gì vào bữa sáng."}</p>
     </section>
 
     <!-- Asymmetric Editorial Spread: Kim Long Garden House -->
@@ -73,32 +73,32 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
           src={kimLongTea.src}
           width={kimLongTea.width}
           height={kimLongTea.height}
-          alt="Người phụ nữ mặc áo dài màu thiên thanh rót trà trong ngôi nhà vườn ở Kim Long, Huế vào buổi chiều mưa"
+          alt={en ? "A woman in a sky-blue áo dài pours tea at a garden house in Kim Long, Huế" : "Người phụ nữ mặc áo dài màu thiên thanh rót trà trong ngôi nhà vườn ở Kim Long, Huế vào buổi chiều mưa"}
           loading="lazy"
           decoding="async"
         />
       </figure>
       <div class="cb-split-copy">
-        <p>Buổi chiều, chúng tôi ghé một ngôi nhà vườn ở Kim Long. Người phụ nữ tiếp khách mặc chiếc áo dài màu thiên thanh, rót trà vào những chiếc chén sứ nhỏ đến mức mỗi lần nâng chén, người ta buộc phải trở nên ý tứ hơn đôi chút. Ngoài hiên, nước mưa đọng trên những chiếc lá thanh trà, thỉnh thoảng rơi xuống nền gạch một tiếng rất khẽ.</p>
-        <p>Nàng thấy tôi mơ màng như chàng công tử lạc giữa vườn thơ, khẽ nói vui: “Buổi chiều này là tiền đi siêu thị đấy.”</p>
-        <blockquote class="cb-quote-inline">“Buổi chiều này là tiền đi siêu thị đấy.”</blockquote>
+        <p>{en ? "That afternoon we visited a garden house in Kim Long. Our hostess wore a sky-blue áo dài and poured tea into porcelain cups so tiny you couldn’t help minding your manners a little more each time you lifted one. Beyond the veranda, rain gathered on the pomelo leaves. Every so often a drop fell softly onto the tiles." : "Buổi chiều, chúng tôi ghé một ngôi nhà vườn ở Kim Long. Người phụ nữ tiếp khách mặc chiếc áo dài màu thiên thanh, rót trà vào những chiếc chén sứ nhỏ đến mức mỗi lần nâng chén, người ta buộc phải trở nên ý tứ hơn đôi chút. Ngoài hiên, nước mưa đọng trên những chiếc lá thanh trà, thỉnh thoảng rơi xuống nền gạch một tiếng rất khẽ."}</p>
+        <p>{en ? "She caught me daydreaming like a young gentleman who’d wandered into a poem. Leaning over, she teased me." : "Nàng thấy tôi mơ màng như chàng công tử lạc giữa vườn thơ, khẽ nói vui: “Buổi chiều này là tiền đi siêu thị đấy.”"}</p>
+        <blockquote class="cb-quote-inline">{en ? "“The groceries paid for this afternoon.”" : "“Buổi chiều này là tiền đi siêu thị đấy.”"}</blockquote>
       </div>
     </section>
 
     <!-- Chapter 3: Everyday Habit & Cashback Platinum -->
     <section class="cb-prose" data-reveal>
-      <p>Tôi chợt nhớ đến những chiều cuối tuần ở Hà Nội, khi tôi đứng cuối quầy thu ngân, vụng về xếp những món đồ vào túi, còn nàng lấy từ trong ví chiếc thẻ PVcomBank Cashback Platinum, chạm nhẹ lên máy thanh toán rồi cất lại vào ngăn nhỏ quen thuộc.</p>
-      <p>Một động tác giản đơn mà tôi đã chứng kiến hàng trăm lần.</p>
-      <p>Nàng dùng chiếc thẻ ấy cho gần như mọi chi tiêu trong gia đình, từ những hóa đơn điện nước, tiền học của con cho đến những bữa ăn cuối tuần. Mỗi tháng, khi nhận được khoản hoàn tiền, nàng lại cẩn thận ghi thêm một con số vào mục ghi chú trên điện thoại có cái tên hết sức giản dị.</p>
+      <p>{en ? "Suddenly I was back in Hanoi on a weekend afternoon, fumbling with the bags at the end of the checkout while she slipped her PVcomBank Cashback Platinum card out of her wallet, tapped it on the reader and returned it to its usual little slot." : "Tôi chợt nhớ đến những chiều cuối tuần ở Hà Nội, khi tôi đứng cuối quầy thu ngân, vụng về xếp những món đồ vào túi, còn nàng lấy từ trong ví chiếc thẻ PVcomBank Cashback Platinum, chạm nhẹ lên máy thanh toán rồi cất lại vào ngăn nhỏ quen thuộc."}</p>
+      <p>{en ? "I’d watched her do that a hundred times." : "Một động tác giản đơn mà tôi đã chứng kiến hàng trăm lần."}</p>
+      <p>{en ? "She used that card for nearly everything our family needed, from utility bills and school fees to weekend meals out. Each month, when the cashback came through, she’d carefully add another figure to a note on her phone. It had a very simple title." : "Nàng dùng chiếc thẻ ấy cho gần như mọi chi tiêu trong gia đình, từ những hóa đơn điện nước, tiền học của con cho đến những bữa ăn cuối tuần. Mỗi tháng, khi nhận được khoản hoàn tiền, nàng lại cẩn thận ghi thêm một con số vào mục ghi chú trên điện thoại có cái tên hết sức giản dị."}</p>
     </section>
 
     <figure class="cb-pullquote n-shell" data-reveal>
-      <blockquote>“Những nơi hai đứa mình sẽ đi.”</blockquote>
+      <blockquote>{en ? "“Places we’ll go, just the two of us.”" : "“Những nơi hai đứa mình sẽ đi.”"}</blockquote>
     </figure>
 
     <section class="cb-prose cb-prose-tight" data-reveal>
-      <p>Tôi đã nhiều lần nhìn thấy dòng chữ ấy, nhưng phải đến buổi chiều hôm đó, ngồi đối diện nàng trong một khu vườn ướt mưa ở Huế, tôi mới thấy hai chữ “hai đứa” đáng yêu biết chừng nào.</p>
-      <p>Đã lâu lắm rồi, kể từ khi có con, chúng tôi quen gọi nhau là bố với mẹ.</p>
+      <p>{en ? "I’d seen that line many times. But it took a rainy afternoon in a garden in Huế, sitting across from her, for me to hear how sweet those words sounded. Just the two of us." : "Tôi đã nhiều lần nhìn thấy dòng chữ ấy, nhưng phải đến buổi chiều hôm đó, ngồi đối diện nàng trong một khu vườn ướt mưa ở Huế, tôi mới thấy hai chữ “hai đứa” đáng yêu biết chừng nào."}</p>
+      <p>{en ? "Somewhere in the years since the children came along, we’d got used to calling each other Mum and Dad." : "Đã lâu lắm rồi, kể từ khi có con, chúng tôi quen gọi nhau là bố với mẹ."}</p>
     </section>
 
     <!-- Full-Bleed Twilight Dinner Figure -->
@@ -107,7 +107,7 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
         src={hueRiverDinner.src}
         width={hueRiverDinner.width}
         height={hueRiverDinner.height}
-        alt="Bàn ăn tối nhìn ra sông Hương dưới ánh đèn lồng vàng với những cánh hoa đại trắng rơi trên mặt bàn"
+        alt={en ? "White frangipani petals on a dinner table by the Perfume River in the glow of golden lanterns" : "Bàn ăn tối nhìn ra sông Hương dưới ánh đèn lồng vàng với những cánh hoa đại trắng rơi trên mặt bàn"}
         loading="lazy"
         decoding="async"
       />
@@ -115,11 +115,11 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
 
     <!-- Chapter 4: Final Evening Dialogue -->
     <section class="cb-prose" data-reveal>
-      <p>Tối cuối cùng ở Huế, chúng tôi chọn một nhà hàng có khoảng sân nhỏ nhìn ra sông. Những ngọn đèn vàng vừa được thắp lên, soi rõ vài cánh hoa đại rơi trên mặt bàn.</p>
-      <p>Tôi hỏi nàng, thế bữa tối hôm nay là tiền gì?</p>
-      <p>Nàng nghĩ một lát rồi bật cười.</p>
-      <p class="cb-dialogue">“Chắc là tiền học tiếng Anh của con.”</p>
-      <p>Tôi cũng cười.</p>
+      <p>{en ? "On our last evening in Huế, we chose a restaurant with a little courtyard overlooking the river. The lights had just come on, casting a warm glow over a few frangipani petals that had fallen onto our table." : "Tối cuối cùng ở Huế, chúng tôi chọn một nhà hàng có khoảng sân nhỏ nhìn ra sông. Những ngọn đèn vàng vừa được thắp lên, soi rõ vài cánh hoa đại rơi trên mặt bàn."}</p>
+      <p>{en ? "“So what paid for dinner tonight?” I asked." : "Tôi hỏi nàng, thế bữa tối hôm nay là tiền gì?"}</p>
+      <p>{en ? "She thought for a moment, then burst out laughing." : "Nàng nghĩ một lát rồi bật cười."}</p>
+      <p class="cb-dialogue">{en ? "“Probably the children’s English lessons.”" : "“Chắc là tiền học tiếng Anh của con.”"}</p>
+      <p>{en ? "I laughed too." : "Tôi cũng cười."}</p>
     </section>
 
     <hr class="cb-divider" aria-hidden="true" />
@@ -127,39 +127,27 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
     <!-- Asymmetric Editorial Spread: Phu Bai Souvenirs -->
     <section class="cb-split cb-split-reverse n-shell" data-reveal>
       <div class="cb-split-copy">
-        <p>Sáng hôm sau, trong lúc chờ chuyến bay trở về Hà Nội, chúng tôi ghé qua một cửa hàng lưu niệm ở sân bay Phú Bài. Nàng chọn vài hộp mè xửng, một gói trà cung đình và hai chiếc nón bài thơ bé xíu cho các con.</p>
-        <p>Vẫn như mọi lần, nàng lấy từ trong ví chiếc thẻ quen thuộc, chạm nhẹ lên máy thanh toán, còn tôi lóng ngóng tìm cách xếp mọi thứ vào túi sao cho hai chiếc nón khỏi bị móp.</p>
+        <p>{en ? "The next morning, while we waited for our flight back to Hanoi, we stopped at a souvenir shop at Phú Bài Airport. She picked out a few boxes of mè xửng, the chewy sesame sweets Huế is famous for, a packet of royal tea and two tiny conical hats with poems tucked between the layers of palm leaves, one for each of the children." : "Sáng hôm sau, trong lúc chờ chuyến bay trở về Hà Nội, chúng tôi ghé qua một cửa hàng lưu niệm ở sân bay Phú Bài. Nàng chọn vài hộp mè xửng, một gói trà cung đình và hai chiếc nón bài thơ bé xíu cho các con."}</p>
+        <p>{en ? "As usual, she took the familiar card from her wallet and tapped it on the reader while I tried rather clumsily to fit everything into the bag without squashing the hats." : "Vẫn như mọi lần, nàng lấy từ trong ví chiếc thẻ quen thuộc, chạm nhẹ lên máy thanh toán, còn tôi lóng ngóng tìm cách xếp mọi thứ vào túi sao cho hai chiếc nón khỏi bị móp."}</p>
       </div>
       <figure class="cb-split-media">
         <img
           src={phuBaiGifts.src}
           width={phuBaiGifts.width}
           height={phuBaiGifts.height}
-          alt="Hai chiếc nón bài thơ bé xíu, gói trà cung đình, hộp quà mè xửng và chiếc ví da nhỏ bên tách cà phê sáng"
+          alt={en ? "Two miniature conical hats, royal tea, sesame sweets and a small leather wallet beside a cup of coffee" : "Hai chiếc nón bài thơ bé xíu, gói trà cung đình, hộp quà mè xửng và chiếc ví da nhỏ bên tách cà phê sáng"}
           loading="lazy"
           decoding="async"
         />
       </figure>
     </section>
 
-    <!-- Closing Dream: Da Lat Pine Forest Villa -->
-    <figure class="cb-framed-figure n-shell" data-reveal>
-      <img
-        src={dalatVillaBalcony.src}
-        width={dalatVillaBalcony.width}
-        height={dalatVillaBalcony.height}
-        alt="Biệt thự cổ giữa rừng thông Đà Lạt với chiếc ban công màu trắng và khoảng sân hoa cẩm tú cầu trong sương sớm"
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
-
     <section class="cb-prose cb-prose-ending" data-reveal>
-      <p>Lúc ngẩng lên, tôi bắt gặp trên màn hình điện thoại của nàng những bức ảnh chụp vài căn biệt thự cổ nằm giữa rừng thông Đà Lạt. Có một căn với chiếc ban công màu trắng, phía dưới là cả một khoảng sân đầy hoa cẩm tú cầu.</p>
-      <p>Tôi ghé sát lại gần, nói nhỏ vào tai nàng.</p>
-      <p class="cb-dialogue">“Lần tới hai đứa mình ở đây nhé?”</p>
-      <p>Nàng quay sang nhìn tôi, thoáng chút ngạc nhiên rồi mỉm cười. Còn tôi, trong đầu đã kịp hình dung ra một buổi sáng se lạnh, mùi nhựa thông và hai tách cà phê nghi ngút khói trên chiếc ban công màu trắng ấy.</p>
-      <p>Hình như tôi đã bắt đầu có cái thói quen đáng yêu của nàng.</p>
+      <p>{en ? "When I looked up, I caught a glimpse of the photographs on her phone. Old villas among the pines in Đà Lạt. One had a white balcony looking out over a garden full of hydrangeas." : "Lúc ngẩng lên, tôi bắt gặp trên màn hình điện thoại của nàng những bức ảnh chụp vài căn biệt thự cổ nằm giữa rừng thông Đà Lạt. Có một căn với chiếc ban công màu trắng, phía dưới là cả một khoảng sân đầy hoa cẩm tú cầu."}</p>
+      <p>{en ? "I leaned in and whispered in her ear." : "Tôi ghé sát lại gần, nói nhỏ vào tai nàng."}</p>
+      <p class="cb-dialogue">{en ? "“Shall we stay here next time, just the two of us?”" : "“Lần tới hai đứa mình ở đây nhé?”"}</p>
+      <p>{en ? "She turned to me, a little surprised, and smiled. I was already imagining the chill of the morning, the scent of pine resin and two cups of steaming coffee on that white balcony." : "Nàng quay sang nhìn tôi, thoáng chút ngạc nhiên rồi mỉm cười. Còn tôi, trong đầu đã kịp hình dung ra một buổi sáng se lạnh, mùi nhựa thông và hai tách cà phê nghi ngút khói trên chiếc ban công màu trắng ấy."}</p>
+      <p>{en ? "I think I’m beginning to pick up that lovely habit of hers." : "Hình như tôi đã bắt đầu có cái thói quen đáng yêu của nàng."}</p>
       <p class="cb-endmark" aria-hidden="true">· · ·</p>
     </section>
 
@@ -171,14 +159,14 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
           href={cashbackUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Tìm hiểu Thẻ tín dụng quốc tế PVcomBank Cashback Platinum"
+          aria-label={en ? "Learn about the PVcomBank Cashback Platinum international credit card" : "Tìm hiểu Thẻ tín dụng quốc tế PVcomBank Cashback Platinum"}
         >
           <img
             class="cb-promo-bg"
             src="/images/pvcombank/cashback-banner.png"
             width="2000"
             height="550"
-            alt="Thẻ tín dụng quốc tế PVcomBank Cashback Platinum — Hoàn tiền lên tới 10% cho chi tiêu gia đình"
+            alt={en ? "PVcomBank Cashback Platinum international credit card with up to 10% cashback on household spending" : "Thẻ tín dụng quốc tế PVcomBank Cashback Platinum — Hoàn tiền lên tới 10% cho chi tiêu gia đình"}
             loading="lazy"
             decoding="async"
           />
@@ -187,7 +175,7 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
             src="/images/pvcombank/cashback-platinum-card.png"
             width="318"
             height="203"
-            alt="Mặt thẻ PVcomBank Cashback Platinum"
+            alt={en ? "PVcomBank Cashback Platinum card" : "Mặt thẻ PVcomBank Cashback Platinum"}
             loading="lazy"
             decoding="async"
           />
@@ -195,10 +183,10 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
         <div class="cb-promo-body">
           <div class="cb-promo-meta">
             <Mark placement="article" />
-            <span>Thẻ tín dụng quốc tế</span>
+            <span>{en ? "International credit card" : "Thẻ tín dụng quốc tế"}</span>
           </div>
           <h2 id="cb-promo-title">PVcomBank Cashback Platinum</h2>
-          <p>Biến những khoản chi tiêu thiết yếu hằng ngày — từ siêu thị, hóa đơn điện nước đến học phí và bữa ăn cuối tuần — thành khoản hoàn tiền tích lũy cho chuyến đi tiếp theo của hai bạn.</p>
+          <p>{en ? "Earn cashback on everyday essentials, from groceries and utility bills to school fees and weekend meals, and put it towards your next trip together." : "Biến những khoản chi tiêu thiết yếu hằng ngày — từ siêu thị, hóa đơn điện nước đến học phí và bữa ăn cuối tuần — thành khoản hoàn tiền tích lũy cho chuyến đi tiếp theo của hai bạn."}</p>
           <div class="cb-promo-actions">
             <a
               class="cb-promo-cta"
@@ -207,9 +195,9 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
               rel="noopener noreferrer"
               data-pv-cta="cashback-platinum-story"
             >
-              Khám phá thẻ ngay <Icon name="arrow" size={16} />
+              {en ? "Explore the card" : "Khám phá thẻ ngay"} <Icon name="arrow" size={16} />
             </a>
-            <span class="cb-promo-note">Thông tin biểu phí & điều kiện áp dụng tại pvcombank.com.vn</span>
+            <span class="cb-promo-note">{en ? "See pvcombank.com.vn for fees and terms." : "Thông tin biểu phí & điều kiện áp dụng tại pvcombank.com.vn"}</span>
           </div>
         </div>
       </div>
@@ -218,15 +206,15 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
     <!-- More Stories -->
     <section class="cb-more n-shell" data-reveal>
       <div class="cb-more-head">
-        <h2>Những câu chuyện khác</h2>
-        <a href="/#heritage-privileges">← Quay lại Đặc quyền hành trình</a>
+        <h2>{en ? "More stories" : "Những câu chuyện khác"}</h2>
+        <a href={homeHref+'#heritage-privileges'}>{en ? "← Back to travel privileges" : "← Quay lại Đặc quyền hành trình"}</a>
       </div>
       <div class="cb-more-grid">
         {stories.slice(0, 3).map(s => (
           <a href={articleHref(s.id, lang)}>
             <img src={covers[s.id].src} width={covers[s.id].width} height={covers[s.id].height} loading="lazy" alt="" />
             <span class="cb-more-kicker" lang="en">{s.kicker}</span>
-            <h3>{s.title[0]}</h3>
+            <h3>{s.title[en ? 1 : 0]}</h3>
           </a>
         ))}
       </div>
@@ -748,4 +736,7 @@ const pageTitle = 'Để dành một chút cho những chuyến đi · Heritage 
       transition: none;
     }
   }
+</style>
+<style>
+.cb-story .cb-prose p:not(.cb-endmark),.cb-story .cb-split-copy p{text-align:justify;text-align-last:start;text-wrap:wrap;hyphens:auto}
 </style>

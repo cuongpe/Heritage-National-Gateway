@@ -30,8 +30,8 @@ test('search indexes all configured provinces and distinguishes POI coordinates 
     assert.notDeepEqual(item.coordinates, province?.coordinates);
     assert.match(item.sourceUrl, /^https:\/\//);
   }
-  assert.equal(index.get('ho-hoan-kiem')?.existingContentUrl, 'https://heritage-imap-ha-noi.minhtudo.chatgpt.site/hanoi/places/ho-hoan-kiem/');
-  assert.equal(index.get('van-mieu')?.existingContentUrl, 'https://heritage-imap-ha-noi.minhtudo.chatgpt.site/hanoi/places/van-mieu/');
+  assert.equal(index.get('ho-hoan-kiem')?.existingContentUrl, '/hanoi/places/ho-hoan-kiem/');
+  assert.equal(index.get('van-mieu')?.existingContentUrl, '/hanoi/places/van-mieu/');
   assert.equal(index.get('hoa-lu')?.existingContentUrl, undefined);
   assert.equal(searchDestinations(destinationSearchIndex, 'Hà Nội')[0]?.id, 'hanoi');
   assert.equal(searchDestinations(destinationSearchIndex, 'hcmc')[0]?.id, 'ho-chi-minh');

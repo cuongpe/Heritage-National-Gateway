@@ -127,18 +127,17 @@ function initStory() {
     $$('.flavour-row').forEach(el=>reveal.observe(el));
   }
   document.documentElement.classList.add('motion-ready');
-  const chapter=$('.bowl-chapter'),ingredients=$$('.ingredient'),layers=[['art-noodles',-95,-105,-15],['art-crab',100,-110,14],['art-herbs',-110,114,-11],['art-steam',0,-37,0]];
-  const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
-  let scrollFrame=0;
-  function animateBowl(){
-    scrollFrame=0;
-    if(reduced.matches){layers.forEach(([id])=>{const el=document.getElementById(id);el.style.transform='';el.style.opacity='';});return;}
-    const rect=chapter.getBoundingClientRect(),vh=innerHeight,small=mobile.matches;
-    const visual=$('.bowl-visual').getBoundingClientRect();
-    const progress=small?clamp((vh*.98-visual.top)/(vh*.67)):clamp((vh*.72-rect.top)/(rect.height-vh*.3));
-    layers.forEach(([id,x,y,rotation],i)=>{const p=clamp((progress-i*.13)/.58),m=small?.46:1;const el=document.getElementById(id);el.style.transformOrigin='center';el.style.transform='translate('+x*(1-p)*m+'px,'+y*(1-p)*m+'px) rotate('+rotation*(1-p)*m+'deg)';el.style.opacity=String(.48+p*.52);});
-    const active=Math.min(3,Math.floor(progress*4));ingredients.forEach((el,i)=>el.classList.toggle('active',i===active));
+  const bowl = $('#bowl-art');
+  if (bowl) {
+    const play = () => {
+      if (reduced.matches) {bowl.classList.toggle('mixing');return;}
+      if (!bowl.classList.contains('mixing')) bowl.classList.add('mixing');
+    };
+    bowl.addEventListener('pointerenter', e => { if (!reduced.matches && e.pointerType === 'mouse') play(); });
+    bowl.addEventListener('click', play);
+    bowl.addEventListener('animationend', e => {
+      if (e.target === bowl.querySelector('img:last-of-type')) bowl.classList.remove('mixing');
+    });
+    reduced.addEventListener?.('change', () => bowl.classList.remove('mixing'));
   }
-  function onScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(animateBowl);}
-  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);reduced.addEventListener?.('change',onScroll);animateBowl();
 }

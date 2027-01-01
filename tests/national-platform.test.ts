@@ -22,7 +22,7 @@ test('Hanoi uses stable scoped place IDs and its explorer derives core records f
 });
 
 test('bilingual Gateway and selection routes keep guest access to Hải Phòng on the same origin', () => {
-  const base = 'https://heritage-vietnam-imap.minhtudo.chatgpt.site';
+  const base = 'https://heritage-imap.motionmediavn.com';
   for (const path of ['/', '/heritage-listing/', '/am-thuc/', '/luu-tru/']) {
     for (const lang of ['vi','en']) {
       const route = path + (lang === 'en' ? 'en/' : '');
@@ -30,27 +30,26 @@ test('bilingual Gateway and selection routes keep guest access to Hải Phòng o
       assert(html.includes('noindex, nofollow'), route);
       assert(html.includes('<html lang="' + lang + '"'), route);
       assert(html.includes('rel="canonical" href="' + base + route + '"'), route);
-      assert(!html.includes('/national-preview') && !html.includes('href="/hanoi/'), route);
+      assert(!html.includes('/national-preview') && !html.includes('chatgpt.site'), route);
       assert(html.includes('href="' + path + '" hreflang="vi"'), route);
       assert(html.includes('href="' + path + 'en/" hreflang="en"'), route);
       assert.equal(html.split('<dialog id="heritage-drawer"').length, 2);
     }
   }
-  for (const prefix of ['hanoi','ninh-binh','imap','national-preview']) {
+  for (const prefix of ['ninh-binh','imap','national-preview']) {
     assert(!existsSync(built('/' + prefix + '/')));
   }
   assert.equal(destinations['ninh-binh'].status, 'draft');
-  assert.equal(destinationRoutes('hanoi').home, 'https://heritage-imap-ha-noi.minhtudo.chatgpt.site/hanoi/');
+  assert.equal(destinationRoutes('hanoi').home, '/hanoi/');
   for (const suffix of ['', 'en/']) {
     const html = read('/' + suffix);
     assert(html.includes('id="explore-vietnam"'));
     assert(!html.includes('heritage-haiphong-imap.minhtudo.chatgpt.site'));
     for (const path of ['/heritage-listing/', '/am-thuc/', '/luu-tru/']) assert(html.includes('href="' + path + suffix + '"'));
     for (const url of [
-      'https://heritage-imap-ha-noi.minhtudo.chatgpt.site/hanoi/',
-      'https://heritage-imap-ninh-binh.minhtudo.chatgpt.site/',
+      '/hanoi/',
+      '#destination-ninh-binh',
       '/haiphong/',
-      '/haiphong/#download',
     ]) assert(html.includes('href="' + url + '"'));
   }
 });
@@ -65,7 +64,7 @@ test('the public Food Tour renders its own content, download links and local ass
   }
   assert(!html.includes('heritage-haiphong-imap.minhtudo.chatgpt.site'));
   assert(!html.includes('http-equiv="refresh"'));
-  assert(html.includes('href="https://heritage-vietnam-imap.minhtudo.chatgpt.site/"'));
+  assert(html.includes('href="/"'));
   for (const asset of ['site.css', 'site.js', 'config.js', 'assets/qr-ios.svg', 'assets/qr-android.svg', 'assets/smart-haiphong-food-map.webp']) {
     assert(existsSync(new URL(asset, built(home))), asset);
   }
@@ -73,7 +72,7 @@ test('the public Food Tour renders its own content, download links and local ass
 
 test('Hải Phòng opens with the story and retains exactly one map, promotion, dish picker and tips section', () => {
   const html = read('/haiphong/');
-  const main = html.match(/<main>([\s\S]*?)<\/main>/)?.[1] ?? '';
+  const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
   assert.deepEqual([...main.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(m => m[1]),
     ['story', 'food-map', 'download', 'food', 'heritage-tips']);
   assert.match(main, /<a href="\/haiphong\/heritage-stories\/huong-vi-cua-mot-thanh-pho\/"[^>]*class="story-hero"[^>]*>[\s\S]*?Khám phá câu chuyện\s*<\/span>\s*<\/a>/);
@@ -94,13 +93,13 @@ test('Hải Phòng opens with the story and retains exactly one map, promotion, 
 test('Heritage Stories owns the film and four illustrated dish links back to Food Map', () => {
   const path = '/haiphong/heritage-stories/huong-vi-cua-mot-thanh-pho/';
   const html = read(path);
-  const origin = 'https://heritage-vietnam-imap.minhtudo.chatgpt.site';
+  const origin = 'https://heritage-imap.motionmediavn.com';
   assert(html.includes('rel="canonical" href="' + origin + path + '"'));
   assert(html.includes('property="og:image" content="' + origin + '/haiphong/assets/cinema.jpg"'));
-  for (const key of ['<video', 'data-story-video', 'id="bowl-art"', 'id="art-noodles"', 'id="art-crab"',
-    'id="art-herbs"', 'id="art-steam"', 'class="nem-art"', 'class="pull-quote"', 'class="story-close"']) {
+  for (const key of ['<video', 'data-story-video', 'id="bowl-art"', 'class="vapour"', 'class="nem-art"', 'class="pull-quote"', 'class="story-close"']) {
     assert(html.includes(key), key);
   }
+  assert.deepEqual([...html.matchAll(/src="\/haiphong\/bowl\/(0[1-7])-.*?webp"/g)].map(m=>m[1]), ['01','02','03','04','05','06','07']);
   assert.deepEqual([...html.matchAll(/href="\/haiphong\/\?dish=([\w-]+)#food-map" data-dish="\1"/g)].map(m => m[1]),
     ['banh-mi-cay', 'nem-cua-be', 'bun-ca-cay', 'dua-dam']);
   assert.match(html, /href="\/haiphong\/#food-map"[^>]*>Trở lại Food Map/);

@@ -47,7 +47,7 @@ function initGateway(root: HTMLElement) {
   const directory = root.querySelector<HTMLElement>('[data-directory]')!;
   const credit = root.querySelector<HTMLElement>('[data-atlas-credit]')!;
   const message = host.querySelector<HTMLElement>('[data-atlas-message]')!;
-  let selected = gatewayDestinationById.get(hubSpotlight('hanoi').destination.id)!;
+  let selected = gatewayDestinationById.get(hubSpotlight('ho-chi-minh').destination.id)!;
   let camera: AtlasState['camera'] = 'national';
   let mode: AtlasState['mode'] = 'atlas';
   let focus = selected.destinationId;
@@ -117,7 +117,7 @@ function initGateway(root: HTMLElement) {
     mode = 'atlas';
     interactive = false;
     message.hidden = true;
-    selectDestination(hubSpotlight('hanoi').destination.id, undefined, 'national');
+    selectDestination(hubSpotlight('ho-chi-minh').destination.id, undefined, 'national');
     sync();
   }
 

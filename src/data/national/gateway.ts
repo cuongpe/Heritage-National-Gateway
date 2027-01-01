@@ -58,7 +58,7 @@ const editorial: Partial<Record<string, Editorial>> = {
   'cao-bang': {description: ['Qua núi đá vôi và những con đèo miền biên viễn tới thác Bản Giốc.', 'Travel through limestone country to Bản Giốc Falls.']},
   hanoi: {
     description: ['Dạo quanh Hồ Gươm, len qua phố cổ và cảm nhận nhịp sống thong thả của Thủ đô.', 'Wander around Hoàn Kiếm Lake and through the Old Quarter to find the capital’s quieter rhythms.'],
-    image: heroSlides[1].photo, position: '50% 54%', videoUrl: currentHeritageChoice.url,
+    image: hanoiPhoto, position: '50% 54%', videoUrl: currentHeritageChoice.url,
   },
   'ninh-binh': {
     description: ['Theo dòng nước qua Tràng An, giữa vách núi đá vôi và những dấu tích của cố đô Hoa Lư.', 'Follow the waterways of Tràng An past limestone cliffs and traces of the ancient capital of Hoa Lư.'],
@@ -73,7 +73,7 @@ const editorial: Partial<Record<string, Editorial>> = {
     image: photos.dienbien,
   },
   'hai-phong': {
-    image: heroSlides[0].photo, position: '56% 50%',
+    image: {alt:['Hải Phòng','Hai Phong'],src:'/haiphong/assets/cinema.jpg',small:'/haiphong/assets/cinema.jpg',width:1672,height:941}, position: '56% 50%',
     description: ['Bắt đầu ở phố cảng với một chuyến food tour, rồi theo đường biển ra Cát Bà.', 'Start with a food tour in the port city, then head out to Cát Bà.'],
   },
   'lao-cai': {
@@ -97,7 +97,7 @@ const editorial: Partial<Record<string, Editorial>> = {
   'khanh-hoa': { description: ['Một ngày bên vịnh Nha Trang, từ tháp Bà Ponagar đến những đảo ngoài khơi.', 'Spend a day around Nha Trang Bay, from the Po Nagar towers to the offshore islands.'] },
   'ho-chi-minh': {
     description: ['Theo dòng sông Sài Gòn qua những khu phố lâu đời, quán nhỏ và những góc nhìn mới về thành phố.', 'Follow the Saigon River past historic neighborhoods, neighborhood cafés and fresh views of the city.'],
-    image: saigonPhoto, position: '50% 58%',
+    image: heroSlides[0].photo, position: '50% 58%',
   },
   'tay-ninh': { description: ['Lên núi Bà Đen và ghé Tòa Thánh Tây Ninh để tìm hiểu về đạo Cao Đài.', 'Head up Bà Đen Mountain and visit the Tây Ninh Holy See to learn about Cao Đài.'] },
   'an-giang': { description: ['Qua những cánh đồng vùng Bảy Núi, ngồi thuyền vào rừng tràm Trà Sư.', 'Cross the fields of the Seven Mountains and take a boat into the Trà Sư cajeput forest.'] },

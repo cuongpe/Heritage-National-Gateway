@@ -13,7 +13,7 @@ import '../../styles/national-gateway.css';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const t = (copy: Parameters<typeof translate>[0]) => translate(copy, lang);
-const defaultHub = featuredHubs.hanoi;
+const defaultHub = featuredHubs["ho-chi-minh"];
 const { destination: initial, placement } = hubSpotlight(defaultHub.hubId);
 const hubs = Object.values(featuredHubs);
 const provinces = gatewayDestinations.filter(item => item.province);
@@ -35,7 +35,7 @@ const fullMapLabel = t(['Khám phá 34 tỉnh thành trên bản đồ', 'Explor
   <div id="featured" class="n-gateway-anchor" aria-hidden="true"></div>
   <div class="n-shell">
     <header class="n-gateway-heading">
-      <p class="n-gateway-kicker">01 / DISCOVER VIETNAM</p>
+      <p class="n-gateway-kicker">DISCOVER VIETNAM</p>
       <h2 id="explore-title">{t(ui.explore)}</h2>
       <p>{t(['Chọn một hub để khám phá các điểm đến nổi bật trong vùng.', 'Choose a hub to explore highlights of the region.'])}</p>
     </header>
@@ -154,10 +154,6 @@ const fullMapLabel = t(['Khám phá 34 tỉnh thành trên bản đồ', 'Explor
         ))}
       </div>
     </div>
-    <p class="n-gateway-credit">{t(['Các hub gợi ý hành trình du lịch, không biểu thị địa giới hay đường bay thẳng.', 'Hubs group travel ideas, not administrative boundaries or direct flights.'])}<br/>
-      {t(['Bản đồ minh họa', 'Illustrated map'])} · <a href="https://www.naturalearthdata.com/">Natural Earth</a>, <a href="https://www.geonames.org/">GeoNames</a> <span aria-hidden="true">|</span>
-      {t(['Ảnh Đà Nẵng', 'Đà Nẵng photo'])} · <a href="https://commons.wikimedia.org/wiki/File:%C4%90%C3%A0_N%E1%BA%B5ng_Dragon_Bridge.jpg">Person-with-No Name</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, {t(['đã cắt và giảm kích thước', 'cropped and resized'])})
-    </p>
   </div>
   {gatewayDestinations.map(item => <template data-gateway-detail={item.destinationId}><GatewaySpotlight destination={item} {lang} /></template>)}
   {mapSpotlightPlacements.map((campaign, i) => {

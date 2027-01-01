@@ -1,59 +1,63 @@
 ---
-import Photo from './Photo.astro';
-import { heroSlides } from '../../data/national/content';
-import { translate, ui, type Language } from '../../data/national/locale';
-
-interface Props { lang: Language }
-const { lang } = Astro.props;
-const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
+import {heroSlides} from '../../data/national/hero';
+const en=Astro.props.lang==='en';
+const name=(i:number)=>heroSlides[i].photo.alt[en?1:0];
 ---
-<section class="n-hero" aria-labelledby="national-title" data-national-hero data-heritage-chat-zone="immersive">
-  <h1 id="national-title" class="sr-only">{t(ui.heroTitle)}</h1>
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-    <defs>
-      <!-- Lift pale paper towards white while leaving dark type and saturated colours intact. -->
-      <filter id="food-tour-paper" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-        <feColorMatrix type="matrix" values="
-          0 0 0 0 1
-          0 0 0 0 1
-          0 0 0 0 1
-          .6 .6 1.2 0 -1.72" />
-        <feComposite in2="SourceGraphic" operator="over" />
-      </filter>
-    </defs>
-  </svg>
-  <div class="n-hero-images">
-    {heroSlides.map((slide, index) => (
-      <div class:list={['n-slide', { 'is-current': index === 0, 'is-foodtour': Boolean(slide.foodTour) }]} data-slide={index} inert={index !== 0} aria-hidden={index === 0 ? undefined : 'true'}>
-        {slide.foodTour ? (
-          <div class="n-slide-frame" style={{ aspectRatio: `${slide.photo.width} / ${slide.photo.height}` }}>
-            <Photo photo={slide.photo} {lang} sizes="100vw" eager={index === 0} />
-            <a class="n-hero-destination" href={slide.foodTour.href} aria-label={t(slide.caption)}></a>
-            <a class="n-hero-download" href={slide.foodTour.download} data-android={slide.foodTour.android} data-ios={slide.foodTour.ios}
-              aria-label={lang === 'vi' ? 'Tải ứng dụng Smart Hải Phòng' : 'Download Smart Hải Phòng'}
-              style={{
-                left: `${100 * slide.foodTour.button.x / slide.photo.width}%`,
-                top: `${100 * slide.foodTour.button.y / slide.photo.height}%`,
-                width: `${100 * slide.foodTour.button.width / slide.photo.width}%`,
-                height: `${100 * slide.foodTour.button.height / slide.photo.height}%`,
-              }}></a>
-          </div>
-        ) : (
-          <Photo photo={slide.photo} {lang} sizes="100vw" eager={index === 0} />
-        )}
-      </div>
-    ))}
+<section class="journey" aria-label={en?'Vietnam destinations':'Điểm đến Việt Nam'} data-journey>
+  <h1 class="hidden-title">Heritage Vietnam iMAP</h1>
+  <div class="frame">
+    {heroSlides.map(({photo},i)=>(<div class="scene view" aria-hidden={i!==0?"true":"false"}>{i===0 ? <a class="city-link" href={'/heritage-stories/thanh-pho-ho-chi-minh/'+(en?'en/':'')} aria-label={en?'Read the Ho Chi Minh City story':'Đọc câu chuyện về Thành phố Hồ Chí Minh'}>
+        <img src={photo.src} alt={name(i)} width={photo.width} height={photo.height} fetchpriority="high"/>
+      </a> : <img src={photo.src} alt={name(i)} width={photo.width} height={photo.height}/>}</div>))}
   </div>
-  <div class="n-slide-controls" data-slide-controls hidden>
-    <button type="button" data-slide-prev aria-label={t(ui.previous)}>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-    </button>
-    <div class="n-slide-indicators">
-      {heroSlides.map((slide, index) => <button type="button" data-slide-to={index} aria-label={t(slide.caption)} aria-current={index === 0 ? 'true' : undefined}><span></span></button>)}
-    </div>
-    <button type="button" data-slide-next aria-label={t(ui.next)}>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
-    </button>
+  <div class="switches">
+    <button class="prev" aria-label={en?'Previous slide':'Ảnh trước'}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    {heroSlides.map((_,i)=><button aria-label={name(i)} aria-pressed={i===0?'true':'false'}></button>)}
+    <button class="next" aria-label={en?'Next slide':'Ảnh tiếp theo'}><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
-<script>import '../../scripts/national-hero';</script>
+<style>
+.journey{position:relative;width:100%;touch-action:pan-y pinch-zoom}
+.frame{position:relative;overflow:hidden;aspect-ratio:2048/877;background:#fcf1e3}
+.hidden-title{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.scene,.scene img{position:absolute;inset:0;width:100%;height:100%}
+.scene{transition:opacity .55s}.scene[aria-hidden=true]{opacity:0;visibility:hidden;transition:opacity .55s,visibility 0s .55s;pointer-events:none}
+.city-link{display:block;position:absolute;inset:0}.city-link:focus-visible{outline:3px solid white;outline-offset:-5px}
+.scene img{object-fit:cover}
+.scene:nth-child(4) img{object-position:center 28%}
+.switches{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:4px 5px;background:transparent;color:#fff;opacity:.9;transition:opacity .25s ease;filter:drop-shadow(0 1px 2px #071f2e);z-index:2}
+.switches button{width:24px;height:34px;display:grid;place-items:center;border:none;background:transparent;color:inherit;cursor:pointer;padding:0}
+.switches button:not([aria-pressed]){border-radius:50%;width:34px;border:1px solid currentColor;margin-inline:0 6px}
+.switches button.next{margin-inline:6px 0}
+.switches svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.switches button:not([aria-pressed]):hover{background:transparent;color:#ffe4ac}
+.switches button[aria-pressed]:before{content:'';border-radius:50%;width:7px;height:7px;background:transparent;border:1px solid currentColor}
+.switches button[aria-pressed=true]:before{background:currentColor;outline:1px solid currentColor;outline-offset:3px}
+.switches:hover,.switches:focus-within,.switches:active{opacity:1}
+@media(max-width:900px){
+ .switches{bottom:2%;padding:2px 3px}
+ .switches button:not([aria-pressed]){height:28px;width:28px}
+ .switches button{height:28px}
+}
+@media(max-width:520px){
+ .switches{bottom:3px;padding:1px 2px}
+ .switches button,.switches button:not([aria-pressed]){height:24px;width:24px}
+ .switches svg{width:14px}
+}
+@media(prefers-reduced-motion:reduce){.scene,.scene[aria-hidden=true]{transition:none}}
+</style>
+<script>
+for(const root of document.querySelectorAll<HTMLElement>('[data-journey]')){
+ const slides=root.querySelectorAll('.scene'),keys=root.querySelectorAll('button[aria-pressed]');
+ let current=0,start=0,manual=false;
+ function show(i:number){current=(i+slides.length)%slides.length;slides.forEach((s,j)=>{s.setAttribute('aria-hidden',String(j!==current));s.toggleAttribute('inert',j!==current);keys[j].setAttribute('aria-pressed',String(j===current))})}
+ function choose(i:number){manual=true;show(i)}
+ keys.forEach((k,i)=>k.addEventListener('click',()=>choose(i)));
+ root.querySelector('.prev')?.addEventListener('click',()=>choose(current-1));
+ root.querySelector('.next')?.addEventListener('click',()=>choose(current+1));
+ root.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
+ root.addEventListener('touchend',e=>{const d=start-e.changedTouches[0].clientX;if(Math.abs(d)>55)choose(current+Math.sign(d))});
+ root.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){choose(current+(e.key==='ArrowRight'?1:-1));(keys[current] as HTMLElement).focus()}});
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!manual&&!document.hidden&&!root.matches(':focus-within,:hover')&&root.getBoundingClientRect().bottom>0)show(current+1)},7500)
+}
+</script>

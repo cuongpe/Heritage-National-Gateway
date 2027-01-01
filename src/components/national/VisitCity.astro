@@ -1,0 +1,19 @@
+---
+const en=Astro.props.lang==='en';
+---
+<section class="n-section" aria-label="Visit HCMC">
+  <a class="n-shell city" href="https://visithcmc.vn/vi/trang-chu/" target="_blank" rel="noopener noreferrer">
+    <span>VISIT HCMC</span>
+    <h2>{en?'Ho Chi Minh City':'Thành phố Hồ Chí Minh'}</h2>
+    <p>{en?'Follow the Saigon River through the city.':'Theo dòng sông Sài Gòn khám phá thành phố.'}</p>
+    <strong>{en?'Plan your visit':'Khám phá ngay'}</strong>
+  </a>
+</section>
+<style>
+.city{display:block;border:1px solid #dcd4c3;border-radius:12px;background:linear-gradient(95deg,#052e3eed,rgba(6,46,59,.66) 43%,transparent 85%),url('/journey/saigon-river.webp') center 58%/cover;padding:clamp(26px,5vw,74px);color:white;text-decoration:none}
+.city span{font:600 12px var(--n-sans);letter-spacing:.23em;color:#ffe3a8}
+.n-body main .city h2{font:400 clamp(32px,4vw,62px)/1.15 var(--n-serif);color:white;margin:14px 0}
+.city p{font-size:clamp(14px,1.3vw,18px)}
+.city strong{display:inline-block;color:#133d49;background:#ffe3a8;padding:11px 22px;border-radius:5px;font-size:14px;margin-top:28px}
+.city:hover strong{background:white}
+</style>

@@ -60,7 +60,7 @@ const t = (value: Localized) => translate(value, lang);
         <div class="benefit">
           <p>{t(['Hoàn tiền đến 10% với PVcomBank Cashback Platinum', 'Up to 10% cashback with PVcomBank Cashback Platinum'])}</p>
         </div>
-        <a class="action" href="/privileges/cashback-platinum/" aria-label={t(['Đọc câu chuyện Để dành một chút cho những chuyến đi', 'Read Saving a little for the journeys ahead'])}>
+        <a class="action" href={lang==="en"?"/privileges/cashback-platinum/en/":"/privileges/cashback-platinum/"} aria-label={t(['Đọc câu chuyện Để dành một chút cho những chuyến đi', 'Read Saving a little for the journeys ahead'])}>
           {t(['Đọc câu chuyện','Read the story'])} <Icon name="arrow" size={16} />
         </a>
       </div>

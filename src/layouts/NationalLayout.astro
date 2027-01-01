@@ -54,6 +54,8 @@ const nav = [
 <!doctype html>
 <html lang={lang} class="n-document">
   <head>
+    <link rel="icon" type="image/png" sizes="32x32" href="/heritage-32.png" />
+    <link rel="apple-touch-icon" href="/heritage-touch.png" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
@@ -65,7 +67,6 @@ const nav = [
     <meta property="og:image" content={new URL(Astro.props.shareImage ?? ninhBinhPhoto.src, canonical).href} />
     <meta property="og:url" content={canonical.href} />
     <link rel="canonical" href={canonical.href} />
-    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />

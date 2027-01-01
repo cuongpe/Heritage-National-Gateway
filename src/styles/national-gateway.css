@@ -49,7 +49,7 @@
   text-align: left;
   background: #21444a;
   color: #fffdf7;
-  border: 2px solid transparent;
+  border: 1px solid #dfbf7a;
   border-radius: 10px;
   isolation: isolate;
   box-shadow: 0 4px 14px #33423714;
@@ -61,7 +61,7 @@
 .n-gateway-hub::after { content: ""; background: linear-gradient(0deg, #102c30f5, #132c3192 34%, #172e3130 78%); }
 .n-gateway .n-gateway-hub[aria-pressed="true"] {
   border-color: #c29d57;
-  box-shadow: 0 0 0 2px #ecdcbb, 0 7px 20px #59482e25;
+  box-shadow: 0 7px 20px #59482e25;
 }
 .n-gateway .n-gateway-hub:focus-visible { outline-color: var(--gateway-ink); }
 .n-gateway-hub:hover img { transform: scale(1.035); }

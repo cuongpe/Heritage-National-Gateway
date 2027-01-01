@@ -7,15 +7,50 @@ import { translate, ui, type Language } from '../../data/national/locale';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
+const stories = [
+ ['cu-chi', 'Củ Chi · TP.HCM','Cu Chi · HCMC','Địa đạo Củ Chi','Cu Chi Tunnels',
+ 'Dưới tán cây, người hướng dẫn gạt nhẹ lớp lá mục. Một đường viền chữ nhật hiện ra trên nền đất. Chỉ một lát sau, khi chiếc nắp được đặt lại, thật khó chỉ đúng nơi vừa mở ra lối xuống lòng đất.',
+ 'Ở Bến Dược và Bến Đình, những lối đi hẹp nối câu chuyện chiến đấu với sinh hoạt thường ngày. Hãy dừng lại bên bếp Hoàng Cầm để nghe cách người đầu bếp dẫn khói qua những rãnh đất, giữ kín dấu vết của một bữa cơm giữa rừng.',
+ 'A guide brushes aside the leaf litter. A slim rectangle appears in the earth. Once the lid is back in place, it takes a keen eye to find the opening again.',
+ 'At Ben Duoc and Ben Dinh, narrow passages tell a story of everyday life in wartime. Stop at a Hoang Cam stove to learn how cooks channelled smoke through trenches to conceal the traces of a meal in the forest.'],
+ ['dinh','Dinh Độc Lập · TP.HCM','Independence Palace · HCMC','Nắng qua rèm đá','Sunlight through stone',
+ 'Từ bên kia thảm cỏ, mặt tiền Dinh Độc Lập trông như một tấm rèm tre. Đến gần mới thấy từng đốt tre ấy được tạo hình bằng đá. Qua lớp rèm của kiến trúc sư Ngô Viết Thụ, nắng Sài Gòn rơi thành những vệt dài trên hành lang.',
+ 'Sau những phòng khánh tiết, hãy dành vài phút bên ô cửa nhìn ra đường Lê Duẩn. Giữa hai hàng cây, dòng xe vẫn chuyển động, còn sau lưng là những căn phòng lưu giữ ký ức tháng Tư năm 1975.',
+ 'From across the lawn, the façade of Independence Palace resembles a bamboo blind. Walk closer and the bamboo turns to stone. Architect Ngo Viet Thu’s screen draws long stripes of sunlight across the corridors.',
+ 'After visiting the reception rooms, pause at a window facing Le Duan Street. Traffic streams between two rows of trees while the rooms behind you hold memories of April 1975.'],
+ ['ben-thanh','Chợ Bến Thành · TP.HCM','Ben Thanh Market · HCMC','Một sáng dưới tháp đồng hồ','Morning beneath the clock',
+ 'Hẹn nhau dưới tháp đồng hồ cửa Nam là cách dễ nhất để bắt đầu một buổi sáng ở chợ Bến Thành. Nhưng vừa bước qua cổng, người ta đã dễ lạc nhau giữa những sạp vải, những quầy cà phê và mùi thơm từ khu hàng ăn.',
+ 'Chọn một chiếc ghế thấp bên quầy bún thịt nướng. Trong lúc chờ người bán chan nước mắm lên tô bún đầy rau, bạn có thể nghe cả nhịp chợ qua tiếng gọi món và tiếng muỗng chạm vào thành bát.',
+ 'Meet under the clock at the south entrance to Ben Thanh Market. Just inside, it is easy to lose sight of a friend among bolts of fabric, coffee stalls and the scents drifting from the food hall.',
+ 'Pull up a stool for rice noodles with grilled pork. As the vendor spoons fish sauce over a bowl piled high with herbs, listen for the rhythm of the market in orders called out and spoons tapping bowls.'],
+ ['notre-dame','Nhà thờ Đức Bà · TP.HCM','Notre-Dame Cathedral · HCMC','Cánh chim giữa hai tháp chuông','Wings between the spires',
+ 'Từ đường Đồng Khởi đi về phía Công trường Công xã Paris, hai tháp chuông hiện dần sau những tán cây. Màu gạch đỏ của nhà thờ Đức Bà càng ấm khi nắng đầu ngày chạm vào mặt tiền.',
+ 'Đứng từ phía Bưu điện Thành phố, thử chờ đàn bồ câu cùng cất cánh. Chỉ vài giây, khoảng trời giữa hai ngọn tháp đã trở thành một khuôn hình khác. Từ đây có thể thong thả đi bộ sang đường sách Nguyễn Văn Bình.',
+ 'Walk along Dong Khoi towards Paris Commune Square. The twin spires emerge above the trees, and morning light warms the red brick of Saigon’s Notre-Dame Cathedral.',
+ 'From the Central Post Office side, wait for the pigeons to take flight. For a few seconds the sky between the spires becomes a flurry of wings. Continue on foot to the bookshops along Nguyen Van Binh Street.']
+];
 ---
 <section id="wonders" class="n-wonders n-section" aria-labelledby="wonders-title">
   <div class="n-shell">
     <div class="n-section-top">
-      <div><p class="n-eyebrow"><span>03</span> · WONDERS OF VIETNAM</p><h2 id="wonders-title">{t(ui.wonders)}</h2></div>
+      <div><p class="n-eyebrow">WONDERS OF VIETNAM</p><h2 id="wonders-title">{t(ui.wonders)}</h2></div>
       <p>{t(ui.wondersIntro)}</p>
     </div>
     <div class="n-wonder-grid">
-      {wonders.map((story, index) => (
+      {stories.map(([slug,vi,en,title,english,p1,p2,e1,e2])=>(
+        <article class="n-wonder">
+          <button class="open-story" aria-haspopup="dialog" aria-controls={slug}>
+            <div class="n-wonder-image"><img src={'/journey/'+(slug==='cu-chi'?'dia-dao-cu-chi':slug)+'.webp'} loading="lazy" alt=""/></div>
+            <div class="n-wonder-caption"><div><p>{lang==='vi'?vi:en}</p><h3>{lang==='vi'?title:english}</h3></div><Icon name="arrow" size={18}/></div>
+          </button>
+          <dialog id={slug} aria-label={lang==='vi'?title:english}>
+            <form method="dialog"><button aria-label={lang==='vi'?'Đóng':'Close'}>×</button></form>
+            <img src={'/journey/'+(slug==='cu-chi'?'dia-dao-cu-chi':slug)+'.webp'} loading="lazy" alt=""/>
+            <div><h3>{lang==='vi'?title:english}</h3><p>{lang==='vi'?p1:e1}</p><p>{lang==='vi'?p2:e2}</p></div>
+          </dialog>
+        </article>
+      ))}
+      {wonders.slice(1,4).map((story, index) => (
         <article class="n-wonder">
           <a href={hubHref(story.destinationId) ?? '#destination-' + story.destinationId}>
             <div class="n-wonder-image"><Photo photo={story.photo} {lang} sizes={index === 0 ? '92vw' : '(max-width: 620px) 92vw, (max-width: 960px) 46vw, 23vw'} /></div>
@@ -24,11 +59,25 @@ const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
         </article>
       ))}
     </div>
-    <p class="n-photo-credit">{t(['Ninh Bình · Huế · Hạ Long · Hội An · Sa Pa', 'Ninh Bình · Huế · Hạ Long · Hội An · Sa Pa'])}</p>
   </div>
 </section>
 
+<script>
+ document.querySelectorAll('.open-story').forEach(btn=>btn.addEventListener('click',()=>btn.nextElementSibling instanceof HTMLDialogElement && btn.nextElementSibling.showModal()));
+</script>
 <style>
+  .open-story{display:flex;flex-direction:column;align-items:stretch;flex:1;cursor:pointer;font:inherit;width:100%;text-align:left;background:none;border:0;padding:0}
+  .open-story:focus-visible{outline-offset:-4px}
+  .open-story[aria-controls="ben-thanh"] img{object-position:50% 40%}
+  dialog{padding:0;border:none;width:min(92vw,720px);max-height:88dvh;margin:auto;border-radius:12px;color:#153f4d}
+  dialog::backdrop{background:#061e29b8}
+  dialog img{width:100%;max-height:45vh;object-fit:cover}
+  dialog div{padding:clamp(22px,4vw,42px)}
+  dialog p{margin-top:16px;text-align:justify}
+  dialog h3{font:400 30px/1.3 var(--n-serif)!important}
+  dialog form{position:sticky;top:0;height:0;text-align:right}
+  dialog button{margin:12px;width:40px;height:40px;background:white;border:none;border-radius:50%;cursor:pointer;font-size:26px}
+  :global(body:has(.n-wonder dialog[open])){overflow:hidden}
   .n-wonder {
     display: flex;
     flex-direction: column;
@@ -61,5 +110,5 @@ const t = (value: Parameters<typeof translate>[0]) => translate(value, lang);
     text-wrap: balance;
     margin-top: 6px;
   }
-  .n-wonder:first-child .n-wonder-image :global(img) { object-position: center bottom; }
+  .n-wonder:first-child .n-wonder-image :global(img) { object-position: center 55%; }
 </style>
